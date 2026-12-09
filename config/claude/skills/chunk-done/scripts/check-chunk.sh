@@ -3,16 +3,18 @@
 #
 # Per chunk (default, base HEAD, so the uncommitted chunk):
 #   1. Pint (fixes in place)
-#   2. the 4 PHPStan configs CI runs
-#   3. the changed test files
+#   2. the 4 PHPStan configs CI runs (tests only through phpstan-types.neon, as in CI)
+#   3. the complexity gate CI runs (cognitive via PHPStan, cyclomatic via PHPMD), on changed
+#      production files under app/ and database/migrations/
+#   4. the changed test files
 #
 # --full (base defaults to the branch point with origin/master), once all chunks are in:
-#   1-3 as above, on the whole branch's files
-#   4. every touched container's whole test suite, in parallel
-#   5. tests outside those containers that reference a changed class
+#   1-4 as above, on the whole branch's files
+#   5. every touched container's whole test suite, in parallel
+#   6. tests outside those containers that reference a changed class
 #
 # Usage: check-chunk.sh [--full] [--base <ref>] [--dry-run] [Container ...]
-# Containers default to those the changed files live in.
+# Containers default to those the changed files live in, *Test.php files excepted.
 
 base=
 full=0
@@ -56,16 +58,21 @@ if [ ${#files[@]} -eq 0 ]; then
 fi
 
 tests=()
+complexity_files=()
+code_files=()
 for file in "${files[@]}"; do
     case $file in
         *Test.php) tests+=("$file") ;;
+        */Tests/*|tests/*) ;;
+        app/*|database/migrations/*) complexity_files+=("$file"); code_files+=("$file") ;;
     esac
 done
 
 if [ ${#containers[@]} -eq 0 ]; then
+    # A changed *Test.php already runs in step 4; only code and test support (fixtures, helpers) can break the rest.
     while IFS= read -r container; do
         [ -n "$container" ] && containers+=("$container")
-    done < <(printf '%s\n' "${files[@]}" | sed -n 's#^app/Containers/\([^/]*\)/.*#\1#p' | sort -u)
+    done < <(printf '%s\n' "${files[@]}" | grep -v 'Test\.php$' | sed -n 's#^app/Containers/\([^/]*\)/.*#\1#p' | sort -u)
 fi
 
 # Test files outside the touched containers and the changed tests that name a changed class.
@@ -116,7 +123,7 @@ fi
 echo
 
 if [ $dry_run -eq 1 ]; then
-    summary="Dry run: would run Pint and 4 PHPStan configs on the files above, ${#tests[@]} changed test file(s)"
+    summary="Dry run: would run Pint and 4 PHPStan configs on the files above, the complexity gate on ${#complexity_files[@]} file(s), ${#tests[@]} changed test file(s)"
     [ $full -eq 1 ] && summary="$summary, each container's suite and ${#affected[@]} affected test file(s)"
     echo "$summary."
     exit 0
@@ -150,9 +157,24 @@ run_step() {
 
 run_step "pint" docker exec backend ./vendor/bin/pint "${files[@]}"
 
-for config in phpstan.neon phpstan-types.neon phpstan-closure-params.neon phpstan-queue-payload.neon; do
-    run_step "$config" docker exec backend ./vendor/bin/phpstan analyse -c "$config" --memory-limit=2G --no-progress "${files[@]}"
-done
+# Only phpstan-types.neon covers tests in CI; the other three analyse app/ and database/migrations/.
+run_step "phpstan-types.neon" docker exec backend ./vendor/bin/phpstan analyse -c phpstan-types.neon --memory-limit=2G --no-progress "${files[@]}"
+if [ ${#code_files[@]} -gt 0 ]; then
+    for config in phpstan.neon phpstan-closure-params.neon phpstan-queue-payload.neon; do
+        run_step "$config" docker exec backend ./vendor/bin/phpstan analyse -c "$config" --memory-limit=2G --no-progress "${code_files[@]}"
+    done
+fi
+
+# Same tools and configs as CI's "Check code complexity" step. A branch from before the gate has no configs.
+if [ ${#complexity_files[@]} -gt 0 ] && [ -f project/phpmd-complexity.xml ]; then
+    if docker exec backend test -f vendor/bin/phpmd -a -d vendor/tomasvotruba/cognitive-complexity; then
+        run_step "complexity: cognitive" docker exec backend ./vendor/bin/phpstan analyse -c phpstan-complexity.neon --memory-limit=2G --no-progress "${complexity_files[@]}"
+        run_step "complexity: cyclomatic" docker exec backend php -d memory_limit=-1 ./vendor/bin/phpmd analyze --ruleset phpmd-complexity.xml --baseline-file phpmd-complexity-baseline.xml --no-progress --ignore-errors-on-exit "${complexity_files[@]}"
+    else
+        printf '%-4s  %-34s %s\n' FAIL "complexity" "tools missing: docker exec backend composer install --no-scripts"
+        failed=1
+    fi
+fi
 
 if [ ${#tests[@]} -gt 0 ]; then
     run_step "changed tests (${#tests[@]})" docker exec backend php artisan test --compact "${tests[@]}"
@@ -163,8 +185,25 @@ if [ $full -eq 1 ]; then
         run_step "container $container" docker exec backend php artisan test --compact --parallel "app/Containers/$container"
     done
 
+    # --parallel (ParaTest) takes one path, so the files go in a throwaway suite. It lives in the
+    # container's /tmp, outside the repo, so its paths are absolute.
     if [ ${#affected[@]} -gt 0 ]; then
-        run_step "affected tests (${#affected[@]})" docker exec backend php artisan test --compact --parallel "${affected[@]}"
+        affected_config=/tmp/chunk-affected.phpunit.xml
+        app_root=$(docker exec backend pwd)
+        trap 'docker exec backend rm -f "$affected_config"' EXIT
+        python3 - "$app_root" "${affected[@]}" <<'PY' | docker exec -i backend sh -c "cat > $affected_config"
+import re
+import sys
+
+root, tests = sys.argv[1], sys.argv[2:]
+xml = open('project/phpunit.xml').read()
+xml = re.sub(r'(bootstrap|cacheDirectory)="(?!/)', lambda m: f'{m.group(1)}="{root}/', xml)
+xml = xml.replace('>./', f'>{root}/')
+files = ''.join(f'      <file>{root}/{test}</file>\n' for test in tests)
+suite = f'<testsuites>\n    <testsuite name="Affected">\n{files}    </testsuite>\n  </testsuites>'
+sys.stdout.write(re.sub(r'<testsuites>.*?</testsuites>', lambda _: suite, xml, count=1, flags=re.S))
+PY
+        run_step "affected tests (${#affected[@]})" docker exec backend php artisan test --compact --parallel --configuration="$affected_config"
     fi
 fi
 
