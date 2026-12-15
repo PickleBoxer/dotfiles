@@ -102,6 +102,15 @@ function scheduler() {
    done
 }
 
+# In the workwize root, start Claude with wize-back's skills and CLAUDE.md loaded
+function claude() {
+  if [[ $PWD == ~/dev/code/workwize && ( $# -eq 0 || $1 == -* ) ]]; then
+    CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD=1 command claude "$@" --add-dir wize-back
+  else
+    command claude "$@"
+  fi
+}
+
 function claude-yolo() {
   claude --dangerously-skip-permissions "$@"
 }
