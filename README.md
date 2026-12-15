@@ -95,7 +95,7 @@ Conductor's terminal can't render Nerd Font glyphs. `.zshrc` and `.aliases` dete
 | ---------------------------- | ------------------------------------------- |
 | `z <dir>` · `zi`             | Jump to a frequent dir · interactive picker |
 | <kbd>Ctrl</kbd>+<kbd>R</kbd> | Fuzzy history                               |
-| <kbd>Ctrl</kbd>+<kbd>T</kbd> | Fuzzy file                                  |
+| <kbd>Ctrl</kbd>+<kbd>T</kbd> | Fuzzy file (skips gitignored files)         |
 | <kbd>Alt</kbd>+<kbd>C</kbd>  | Fuzzy `cd` (left Option in Ghostty)         |
 | `a` · `c` · `p`              | `php artisan` · `claude` · Pest/PHPUnit     |
 | `mfs`                        | `php artisan migrate:fresh --seed`          |

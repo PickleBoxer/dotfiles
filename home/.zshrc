@@ -118,6 +118,10 @@ fi
 
 # fzf - fuzzy finder
 if command -v fzf &>/dev/null; then
+    # Ctrl+T: include dotfiles, skip .git and anything gitignored
+    if command -v fd &>/dev/null; then
+        export FZF_CTRL_T_COMMAND="fd --hidden --exclude .git --strip-cwd-prefix"
+    fi
     eval "$(fzf --zsh)"
 fi
 
