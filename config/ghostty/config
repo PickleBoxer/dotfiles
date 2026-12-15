@@ -8,3 +8,9 @@ working-directory = /Users/maticvertacnik/dev/code
 unfocused-split-opacity = 0.55
 unfocused-split-fill = #7a7a7a
 split-divider-color = #000000
+mouse-hide-while-typing = true
+window-padding-x = 12
+window-padding-y = 12
+window-padding-balance = true
+# Left Option acts as Alt (fzf Alt+C). Right Option still types @ [ ] { } on QWERTZ.
+macos-option-as-alt = left
