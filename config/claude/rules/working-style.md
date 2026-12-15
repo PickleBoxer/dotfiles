@@ -1,30 +1,21 @@
 # Working Style
 
-How to work through planned tasks, in every project.
-
 ## Before starting
 
-- If the task has a plan folder (README, todo, SPEC), read the README's progress and deviations first, then todo, with SPEC as reference.
-- Check `git status`. If the previous chunk is still uncommitted, wait for my commit before starting the next one.
+- If the task has a plan folder, read the README's progress and deviations, then todo. SPEC is reference.
+- If `git status` shows the previous chunk uncommitted, wait for my commit.
 - Don't start the next task or create a branch until I say so.
 
 ## Chunks
 
-- Work in small chunks, each one coherent commit. If a planned task is bigger than that, split it and say how before starting.
-- After each chunk:
-  - run the project's checks (in wize-back: the `chunk-done` skill, which replaces running them by hand; during the chunk run only the test being iterated on);
-  - update the plan README's progress and tick what's done in todo;
-  - give the commit message (see commit-conventions);
-  - stop and wait.
-- Report results as they are: test counts, failures with their output, anything skipped.
+- One chunk is one small, coherent commit. Split bigger tasks and say how before starting.
+- After each chunk: run the project's checks (use its check skill if it has one), update the plan README and todo, give the commit message, then stop and wait.
+- Report results as they are: test counts, failures with output, anything skipped.
 
-## Never without asking
+## Ask first
 
-- Don't commit, push, merge, rebase or cherry-pick unless I explicitly tell you to in this session. Otherwise give me the message or the commands.
-- Ask before any write to Linear, New Relic or another external service, and list the exact change first.
-- A change mentioned during analysis is a design question: give options with a recommendation, then wait.
-
-## Decisions
-
+- Commit, push, merge, rebase or cherry-pick only when I explicitly say so in this session.
+- Before any write to an external service (Linear, New Relic, ...), list the exact change and ask.
+- A change I mention during analysis is a design question: give options with a recommendation, then wait.
 - Ask, with a recommendation, when a choice touches shared code or infra, or changes the plan. Otherwise pick the conventional option and say which.
-- Record agreed deviations from the spec in the plan README, with the date and the reason.
+- Record agreed deviations from the spec in the plan README, with date and reason.
