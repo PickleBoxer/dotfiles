@@ -70,7 +70,7 @@ function commit() {
      return
   fi
 
-  eval "git commit -a -m '${commitMessage}'"
+  git commit -a -m "$commitMessage"
 }
 
 function db() {
