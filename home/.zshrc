@@ -66,11 +66,7 @@ command -v hub &>/dev/null && eval "$(hub alias -s)"
 
 # NPM
 NPM_PACKAGES="${HOME}/.npm-packages"
-export PATH="$PATH:$NPM_PACKAGES/bin"
 export MANPATH="${MANPATH-$(manpath)}:$NPM_PACKAGES/share/man"
-
-# Dotfiles bin
-export PATH=$HOME/.dotfiles/bin:$PATH
 
 # SSH keys
 ssh-add --apple-use-keychain 2>/dev/null
@@ -78,16 +74,24 @@ ssh-add --apple-use-keychain 2>/dev/null
 # Xdebug
 export XDEBUG_CONFIG="idekey=VSCODE"
 
-# Paths
-export PATH="$HOME/.composer/vendor/bin:$PATH"
-export PATH=/usr/local/bin:$PATH
-export PATH="$HOME/.yarn/bin:$PATH"
-export PATH=$HOME/bin:~/.config/phpmon/bin:$PATH
+# Java and Android
 export JAVA_HOME="$(/usr/libexec/java_home -v 25 2>/dev/null)"
 export ANDROID_HOME="$HOME/Library/Android/sdk"
-export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
-export PATH="$HOME/.local/bin:$PATH"
 
+# Paths, highest priority first (-U drops duplicates, e.g. in nested shells)
+typeset -U path
+path=(
+    "$HOME/.local/bin"
+    "$ANDROID_HOME/platform-tools"
+    "$ANDROID_HOME/emulator"
+    "$HOME/bin"
+    "$HOME/.config/phpmon/bin"
+    /usr/local/bin
+    "$HOME/.composer/vendor/bin"
+    "$HOME/.dotfiles/bin"
+    $path
+    "$NPM_PACKAGES/bin"
+)
 
 # Modern tools
 # Starship prompt
