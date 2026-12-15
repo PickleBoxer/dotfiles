@@ -48,13 +48,6 @@ else
   echo "Xcode Command Line Tools already installed."
 fi
 
-step "Installing Oh My Zsh"
-if [ ! -d ~/.oh-my-zsh ]; then
-    rm -rf ~/.oh-my-zsh
-    curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh | sh -s -- --unattended || warn "Oh My Zsh installation failed"
-fi
-success "Oh My Zsh installed"
-
 # Git configuration
 step "Configuring Git"
 ln -sf ~/.dotfiles/home/.gitconfig ~/.gitconfig
