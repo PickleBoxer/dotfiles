@@ -98,6 +98,10 @@ Conductor's terminal can't render Nerd Font glyphs. `.zshrc` and `.aliases` dete
 | <kbd>Ctrl</kbd>+<kbd>T</kbd> | Fuzzy file (skips gitignored files)         |
 | <kbd>Alt</kbd>+<kbd>C</kbd>  | Fuzzy `cd` (left Option in Ghostty)         |
 | `a` · `c` · `p`              | `php artisan` · `claude` · Pest/PHPUnit     |
+| `..` · `...` · `....`        | Up one, two or three directories            |
+| `ll` · `lt` · `lta`          | Long list · tree · tree with hidden files   |
+| `g` · `d`                    | `git` · `docker`                            |
+| `gcm` · `gcam` · `gcad`      | Commit · commit all tracked · amend all     |
 | `mfs`                        | `php artisan migrate:fresh --seed`          |
 | `nah`                        | `git reset --hard; git clean -df`           |
 | `btm`                        | System monitor (aliased from `top`/`htop`)  |
