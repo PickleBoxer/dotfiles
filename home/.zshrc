@@ -43,6 +43,10 @@ bindkey -s "^[Oj" "*"
 bindkey -s "^[Oo" "/"
 
 # Completions (built-in Zsh)
+# Set fpath before compinit and run compinit only once: a second run with a
+# different fpath rebuilds the completion cache on every startup.
+# Homebrew's site-functions are already added by brew shellenv.
+fpath=("$HOME/.local/share/zsh/site-functions" $fpath)
 autoload -Uz compinit
 compinit
 
@@ -120,17 +124,11 @@ if command -v direnv &>/dev/null; then
 fi
 
 # zsh-autosuggestions (installed via brew)
-if [ -f $(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh ]; then
-    source $(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+if [ -f $HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh ]; then
+    source $HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 fi
 
 # zsh-syntax-highlighting (installed via brew) - must be last
-if [ -f $(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]; then
-    source $(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+if [ -f $HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]; then
+    source $HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 fi
-
-fpath=(/opt/homebrew/share/zsh/site-functions $fpath)
-autoload -Uz compinit && compinit
-
-# sentry
-fpath=("/Users/maticvertacnik/.local/share/zsh/site-functions" $fpath)
