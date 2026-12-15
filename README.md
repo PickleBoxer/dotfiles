@@ -43,14 +43,14 @@ curl -fsSL https://raw.githubusercontent.com/PickleBoxer/dotfiles/main/bin/insta
 
 | Tool                            | Replaces        | Why                                           |
 | ------------------------------- | --------------- | --------------------------------------------- |
-| [Starship](https://starship.rs) | Oh My Zsh       | Fast Powerline prompt, `config/starship.toml` |
+| [Starship](https://starship.rs) | Oh My Zsh       | Fast minimal prompt, `config/starship.toml`   |
 | zoxide                          | z.sh / autojump | Frecency jumping, Rust speed                  |
 | fzf                             |                 | Fuzzy files, history, dirs                    |
 | direnv                          |                 | Per-directory env vars                        |
 | fnm                             | nvm             | ~40x faster Node switching                    |
 | bat                             | cat             | Syntax highlighting, git integration          |
 | eza                             | ls              | Icons, tree view, git status                  |
-| ripgrep                         | grep            | 5-10x faster, respects `.gitignore`           |
+| ripgrep (`rg`)                  | grep            | 5-10x faster, respects `.gitignore`           |
 | fd                              | find            | Simpler syntax, ~10x faster                   |
 | git-delta                       | diff            | Side-by-side, highlighted diffs               |
 | bottom (`btm`)                  | top / htop      | Graphs, better UI                             |
@@ -61,14 +61,17 @@ Nerd Fonts install via the Brewfile. QuickLook plugins preview code, markdown, J
 <details>
 <summary><b>Prompt git symbols</b></summary>
 
-| Symbol | Meaning    |
-| :----: | ---------- |
-|  `!`   | Modified   |
-|  `+`   | Staged     |
-|  `?`   | Untracked  |
-|  `✘`   | Conflicted |
+| Symbol  | Meaning        |
+| :-----: | -------------- |
+|   `!`   | Modified       |
+|   `+`   | Staged         |
+|   `?`   | Untracked      |
+|   `✘`   | Deleted        |
+|   `=`   | Conflicted     |
+|   `$`   | Stashed        |
+| `⇡` `⇣` | Ahead / behind |
 
-Red segment on non-zero exit codes. Needs a Nerd Font with powerline glyphs.
+The green `➜` becomes a red `❯` after a non-zero exit code. Needs a Nerd Font for the branch icon.
 
 </details>
 
@@ -94,7 +97,7 @@ Conductor's terminal can't render Nerd Font glyphs. `.zshrc` and `.aliases` dete
 | <kbd>Ctrl</kbd>+<kbd>R</kbd> | Fuzzy history                               |
 | <kbd>Ctrl</kbd>+<kbd>T</kbd> | Fuzzy file                                  |
 | <kbd>Alt</kbd>+<kbd>C</kbd>  | Fuzzy `cd`                                  |
-| `a` · `c` · `p`              | `php artisan` · `composer` · Pest/PHPUnit   |
+| `a` · `c` · `p`              | `php artisan` · `claude` · Pest/PHPUnit     |
 | `mfs`                        | `php artisan migrate:fresh --seed`          |
 | `nah`                        | `git reset --hard; git clean -df`           |
 | `btm`                        | System monitor (aliased from `top`/`htop`)  |

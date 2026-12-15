@@ -96,9 +96,8 @@ path=(
 # Modern tools
 # Starship prompt
 if command -v starship &>/dev/null; then
-    # Conductor's terminal can't render powerline/Nerd Font glyphs, so use a
-    # plain prompt there. Every other terminal (Ghostty, iTerm, ...) keeps the
-    # full powerline prompt.
+    # Conductor's terminal can't render Nerd Font glyphs, so use a plain prompt
+    # there. Every other terminal (Ghostty, iTerm, ...) uses the main config.
     if [[ "$__CFBundleIdentifier" == "com.conductor.app" || -n "$CONDUCTOR_INTERNAL_BIN_DIR" ]]; then
         export STARSHIP_CONFIG=~/.dotfiles/config/starship-plain.toml
     else

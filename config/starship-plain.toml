@@ -1,7 +1,6 @@
-# Starship configuration - plain variant (no Nerd Font / powerline glyphs)
-# Used inside Conductor's terminal, which can't render powerline separators or
-# Nerd Font icons. Same segments and Solarized colors as starship.toml, but as
-# foreground text instead of powerline blocks, so it renders in any font.
+# Starship configuration - plain variant (no Nerd Font glyphs)
+# Used inside Conductor's terminal, which can't render Nerd Font icons.
+# Shows only directory and git info, so it renders in any font.
 # https://starship.rs/config/
 
 format = """
