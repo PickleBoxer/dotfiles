@@ -20,7 +20,18 @@ try() { "$@" || { failed+=("$*"); warn "Failed: $*"; }; }
 
 php_version() { php -r 'echo PHP_MAJOR_VERSION, ".", PHP_MINOR_VERSION;' 2>/dev/null || true; }
 
-unlink_php() { brew list --formula -1 | grep -E '^php(@[0-9.]+)?$' | xargs -n1 brew unlink; }
+# After a failed php upgrade, opt/php@X can point at the old php folder. brew unlink follows it and
+# leaves the real version linked, so it is corrected first.
+unlink_php() {
+    local rack
+    for rack in "$(brew --cellar)"/php@*; do
+        [ -d "$rack" ] || continue
+        ln -sfn "../Cellar/${rack##*/}/$(ls "$rack" | sort -V | tail -1)" "$(brew --prefix)/opt/${rack##*/}"
+    done
+    brew list --formula -1 | grep -E '^php(@[0-9.]+)?$' | xargs -n1 brew unlink
+    hash -r
+    [ -z "$(php_version)" ]
+}
 
 restore_php() {
     local wanted=$1 formula="shivammathur/php/php@$1"
