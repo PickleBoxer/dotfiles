@@ -33,6 +33,16 @@ unlink_php() {
     [ -z "$(php_version)" ]
 }
 
+# An installed php 8.5 also answers to the name php@8.5, so upgrading it to 8.6 clashes with the real
+# php@8.5. It is removed instead, and brew bundle installs the new release.
+remove_old_php() {
+    local formula=shivammathur/php/php installed latest
+    installed=$(brew list --versions "$formula" | awk '{print $NF}')
+    latest=$(brew info --json=v2 "$formula" | jq -r '.formulae[0].versions.stable')
+    [ -n "$installed" ] && [ -n "$latest" ] || return
+    [ "${installed%.*}" = "${latest%.*}" ] || brew uninstall --ignore-dependencies "$formula"
+}
+
 restore_php() {
     local wanted=$1 formula="shivammathur/php/php@$1"
     [ "$(php_version)" = "$wanted" ] && return
@@ -74,6 +84,7 @@ if [ -n "$php_before" ]; then
     trap 'exit 130' INT TERM
 fi
 try unlink_php
+try remove_old_php
 # Missing packages first, so a pinned PHP version is there before the php formula moves on.
 try brew bundle --no-upgrade --file="$HOME/.dotfiles/config/Brewfile"
 try brew upgrade
