@@ -20,13 +20,14 @@ try() { "$@" || { failed+=("$*"); warn "Failed: $*"; }; }
 
 php_version() { php -r 'echo PHP_MAJOR_VERSION, ".", PHP_MINOR_VERSION;' 2>/dev/null || true; }
 
-# The php formula moves to each new PHP release, which can leave another version linked, or none.
+unlink_php() { brew list --formula -1 | grep -E '^php(@[0-9.]+)?$' | xargs -n1 brew unlink; }
+
 restore_php() {
     local wanted=$1 formula="shivammathur/php/php@$1"
     [ "$(php_version)" = "$wanted" ] && return
-    warn "Switching back to PHP $wanted"
+    step "Linking PHP $wanted again"
     brew list --versions "$formula" &>/dev/null || brew install "$formula" || return 1
-    brew list --formula -1 | grep -E '^php(@[0-9.]+)?$' | xargs -n1 brew unlink
+    unlink_php
     brew link --overwrite --force "$formula"
     hash -r
     [ "$(php_version)" = "$wanted" ]
@@ -55,11 +56,19 @@ success "Dotfiles updated"
 # Update Homebrew and packages
 step "Updating Homebrew packages"
 try brew update
+# The php formula moves to each new PHP release, and Homebrew undoes that upgrade when another
+# version is linked. The trap links PHP again if the update is interrupted.
+if [ -n "$php_before" ]; then
+    trap 'restore_php "$php_before"' EXIT
+    trap 'exit 130' INT TERM
+fi
+try unlink_php
 # Missing packages first, so a pinned PHP version is there before the php formula moves on.
 try brew bundle --no-upgrade --file="$HOME/.dotfiles/config/Brewfile"
 try brew upgrade
 if [ -n "$php_before" ]; then
     try restore_php "$php_before"
+    trap - EXIT
 else
     failed+=("no working php before the update")
 fi
