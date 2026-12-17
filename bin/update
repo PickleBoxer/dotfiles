@@ -14,6 +14,35 @@ step() { echo -e "${BLUE}➜${NC} $1"; }
 success() { echo -e "${GREEN}✓${NC} $1"; }
 warn() { echo -e "${YELLOW}⚠${NC} $1"; }
 
+# A failed update is reported at the end, so it does not skip the ones after it.
+failed=()
+try() { "$@" || { failed+=("$*"); warn "Failed: $*"; }; }
+
+php_version() { php -r 'echo PHP_MAJOR_VERSION, ".", PHP_MINOR_VERSION;' 2>/dev/null || true; }
+
+# The php formula moves to each new PHP release, which can leave another version linked, or none.
+restore_php() {
+    local wanted=$1 formula="shivammathur/php/php@$1"
+    [ "$(php_version)" = "$wanted" ] && return
+    warn "Switching back to PHP $wanted"
+    brew list --versions "$formula" &>/dev/null || brew install "$formula" || return 1
+    brew list --formula -1 | grep -E '^php(@[0-9.]+)?$' | xargs -n1 brew unlink
+    brew link --overwrite --force "$formula"
+    hash -r
+    [ "$(php_version)" = "$wanted" ]
+}
+
+# Upgrading replaces PHP underneath anything that is using it.
+if pgrep -f 'vendor/.*(pest|phpunit|phpstan)' >/dev/null; then
+    warn "Tests or PHPStan are running. Try again when they finish."
+    exit 1
+fi
+if pgrep -x "PHP Monitor" >/dev/null; then
+    warn "Quit PHP Monitor first."
+    exit 1
+fi
+php_before=$(php_version)
+
 echo ""
 step "Updating dotfiles"
 echo ""
@@ -25,16 +54,22 @@ success "Dotfiles updated"
 
 # Update Homebrew and packages
 step "Updating Homebrew packages"
-brew update
-brew upgrade
-brew bundle --file=~/.dotfiles/config/Brewfile
-brew cleanup
-success "Homebrew packages updated"
+try brew update
+# Missing packages first, so a pinned PHP version is there before the php formula moves on.
+try brew bundle --no-upgrade --file="$HOME/.dotfiles/config/Brewfile"
+try brew upgrade
+if [ -n "$php_before" ]; then
+    try restore_php "$php_before"
+else
+    failed+=("no working php before the update")
+fi
+try brew cleanup
+success "Homebrew step done"
 
 # Update global npm packages
 step "Updating global npm packages"
-npm update -g
-success "npm packages updated"
+try npm update -g
+success "npm step done"
 
 # Update global Composer packages
 step "Updating global Composer packages"
@@ -43,12 +78,17 @@ step "Updating global Composer packages"
 if command -v gh &>/dev/null && gh auth status &>/dev/null; then
     composer config -g github-oauth.github.com "$(gh auth token)" || warn "Could not configure Composer GitHub auth"
 fi
-composer global update
-success "Composer packages updated"
+try composer global update
+success "Composer step done"
 
 # Reload shell config
 echo ""
-success "Update complete!"
+if [ ${#failed[@]} -gt 0 ]; then
+    warn "Update finished with problems:"
+    printf '  %s\n' "${failed[@]}"
+    exit 1
+fi
+success "Update complete! PHP $(php_version)"
 echo ""
 warn "Restart your terminal or run: exec zsh"
 echo ""
