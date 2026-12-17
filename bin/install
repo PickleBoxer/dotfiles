@@ -64,6 +64,10 @@ ln -sf ~/.dotfiles/bin/php-format ~/bin/php-format
 mkdir -p ~/.config/ghostty
 ln -sf ~/.dotfiles/config/ghostty/config ~/.config/ghostty/config
 ln -sf ~/.dotfiles/config/ghostty/themes ~/.config/ghostty/themes
+mkdir -p ~/.config/herdr-app/themes ~/.config/herdr-core
+ln -sf ~/.dotfiles/config/herdr/settings.json ~/.config/herdr-app/settings.json
+ln -sf ~/.dotfiles/config/herdr/themes/dark-2026.json ~/.config/herdr-app/themes/dark-2026.json
+ln -sf ~/.dotfiles/config/herdr/core.toml ~/.config/herdr-core/config.toml
 success "Symlinks created"
 
 # NPM setup
