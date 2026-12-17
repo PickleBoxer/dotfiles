@@ -76,9 +76,10 @@ brew "libmemcached" # required by shivammathur/extensions/memcached in bin/insta
 # All PHP formulae come from shivammathur/php so PHP Monitor can switch between
 # them; mixing in homebrew/core's "php" collides with shivammathur/php/php (same
 # formula name, different tap). "php" is always the latest version, so every version
-# a project needs is listed too. It is not linked, so a new release never becomes the active one.
+# a project needs is listed too. It is not linked, so a new release never becomes the active one;
+# php@8.5 is.
 brew "shivammathur/php/php", link: false
-brew "shivammathur/php/php@8.5"
+brew "shivammathur/php/php@8.5", link: :overwrite
 brew "shivammathur/php/php@8.4"
 cask "temurin@25"
 
