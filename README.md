@@ -333,6 +333,7 @@ Sourced by `.zshrc`, not linked: `home/.aliases`, `home/.functions`, `home/.expo
 | `install`                  | Full setup, idempotent                                                                                           |
 | `install-claude-code`      | AI setup only: CLI, symlinks, Codex links                                                                        |
 | `update`                   | Update dotfiles, Homebrew, npm, Composer                                                                         |
+| `update-reminder`          | Notification with the number of outdated packages. `--install` schedules it for the 1st of every month           |
 | `doctor`                   | Health check                                                                                                     |
 | `link-agent-skills`        | Link skills and `AGENTS.md` into Codex                                                                           |
 | `link-private-skills`      | Link private skills, excluded from git                                                                           |

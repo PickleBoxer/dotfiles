@@ -98,6 +98,9 @@ step "Installing packages from Brewfile"
 brew bundle --file=~/.dotfiles/config/Brewfile || warn "Some packages failed (likely already installed)"
 success "Brewfile processed"
 
+# The Brewfile links no PHP version, so choose one unless PHP Monitor already did
+command -v php &>/dev/null || brew link --overwrite --force shivammathur/php/php@8.5 || warn "No PHP version linked"
+
 # fnm - Node.js version manager
 step "Setting up fnm"
 eval "$(fnm env --use-on-cd)" || warn "fnm activation failed"
@@ -178,6 +181,9 @@ if [[ $REPLY =~ ^[Yy]$ ]]; then
 else
     warn "Skipping Claude Code installation"
 fi
+
+# Monthly reminder to run bin/update
+bash ~/.dotfiles/bin/update-reminder --install || warn "Update reminder not scheduled"
 
 # Done
 echo ""

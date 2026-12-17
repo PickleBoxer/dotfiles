@@ -1,0 +1,43 @@
+#!/bin/bash
+#
+# Monthly notification with the number of outdated Homebrew packages. It upgrades nothing.
+#
+# Usage: update-reminder            show the notification now
+#        update-reminder --install  show it on the 1st of every month at 10:00
+
+set -euo pipefail
+
+LABEL="dev.maticvertacnik.update-reminder"
+PLIST="$HOME/Library/LaunchAgents/$LABEL.plist"
+DOMAIN="gui/$(id -u)"
+
+if [ "${1:-}" = --install ]; then
+    mkdir -p "$HOME/Library/LaunchAgents" "$HOME/Library/Logs"
+    cat >"$PLIST" <<PLIST
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key><string>$LABEL</string>
+    <key>ProgramArguments</key>
+    <array><string>/bin/bash</string><string>$HOME/.dotfiles/bin/update-reminder</string></array>
+    <key>EnvironmentVariables</key>
+    <dict><key>PATH</key><string>/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin</string></dict>
+    <key>StartCalendarInterval</key>
+    <dict><key>Day</key><integer>1</integer><key>Hour</key><integer>10</integer><key>Minute</key><integer>0</integer></dict>
+    <key>StandardErrorPath</key><string>$HOME/Library/Logs/$LABEL.log</string>
+</dict>
+</plist>
+PLIST
+    plutil -lint "$PLIST"
+    launchctl bootout "$DOMAIN/$LABEL" 2>/dev/null || true
+    launchctl bootstrap "$DOMAIN" "$PLIST"
+    echo "Update reminder set for the 1st of every month at 10:00."
+    exit 0
+fi
+
+brew update --quiet >/dev/null || true
+outdated=$(brew outdated --quiet)
+[ -n "$outdated" ] || exit 0
+count=$(wc -l <<<"$outdated" | tr -d ' ')
+osascript -e "display notification \"$count outdated. Run ~/.dotfiles/bin/update\" with title \"Homebrew updates\""

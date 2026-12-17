@@ -20,38 +20,13 @@ try() { "$@" || { failed+=("$*"); warn "Failed: $*"; }; }
 
 php_version() { php -r 'echo PHP_MAJOR_VERSION, ".", PHP_MINOR_VERSION;' 2>/dev/null || true; }
 
-# After a failed php upgrade, opt/php@X can point at the old php folder. brew unlink follows it and
-# leaves the real version linked, so it is corrected first.
-unlink_php() {
-    local rack
-    for rack in "$(brew --cellar)"/php@*; do
-        [ -d "$rack" ] || continue
-        ln -sfn "../Cellar/${rack##*/}/$(ls "$rack" | sort -V | tail -1)" "$(brew --prefix)/opt/${rack##*/}"
-    done
-    brew list --formula -1 | grep -E '^php(@[0-9.]+)?$' | xargs -n1 brew unlink
-    hash -r
-    [ -z "$(php_version)" ]
-}
-
-# An installed php 8.5 also answers to the name php@8.5, so upgrading it to 8.6 clashes with the real
-# php@8.5. It is removed instead, and brew bundle installs the new release.
-remove_old_php() {
-    local formula=shivammathur/php/php installed latest
-    installed=$(brew list --versions "$formula" | awk '{print $NF}')
-    latest=$(brew info --json=v2 "$formula" | jq -r '.formulae[0].versions.stable')
-    [ -n "$installed" ] && [ -n "$latest" ] || return
-    [ "${installed%.*}" = "${latest%.*}" ] || brew uninstall --ignore-dependencies "$formula"
-}
-
-restore_php() {
-    local wanted=$1 formula="shivammathur/php/php@$1"
-    [ "$(php_version)" = "$wanted" ] && return
-    step "Linking PHP $wanted again"
+# Makes a PHP version the active one again, if the upgrade changed that.
+keep_php() {
+    local formula="shivammathur/php/php@$1"
+    [ "$(php_version)" = "$1" ] && return
     brew list --versions "$formula" &>/dev/null || brew install "$formula" || return 1
-    unlink_php
     brew link --overwrite --force "$formula"
-    hash -r
-    [ "$(php_version)" = "$wanted" ]
+    [ "$(php_version)" = "$1" ]
 }
 
 # Upgrading replaces PHP underneath anything that is using it.
@@ -64,6 +39,7 @@ if pgrep -x "PHP Monitor" >/dev/null; then
     exit 1
 fi
 php_before=$(php_version)
+[ -n "$php_before" ] || { warn "php does not work. Link a version first: brew link --overwrite --force shivammathur/php/php@8.5"; exit 1; }
 
 echo ""
 step "Updating dotfiles"
@@ -77,23 +53,9 @@ success "Dotfiles updated"
 # Update Homebrew and packages
 step "Updating Homebrew packages"
 try brew update
-# The php formula moves to each new PHP release, and Homebrew undoes that upgrade when another
-# version is linked. The trap links PHP again if the update is interrupted.
-if [ -n "$php_before" ]; then
-    trap 'restore_php "$php_before"' EXIT
-    trap 'exit 130' INT TERM
-fi
-try unlink_php
-try remove_old_php
-# Missing packages first, so a pinned PHP version is there before the php formula moves on.
-try brew bundle --no-upgrade --file="$HOME/.dotfiles/config/Brewfile"
 try brew upgrade
-if [ -n "$php_before" ]; then
-    try restore_php "$php_before"
-    trap - EXIT
-else
-    failed+=("no working php before the update")
-fi
+try brew bundle --file="$HOME/.dotfiles/config/Brewfile"
+try keep_php "$php_before"
 try brew cleanup
 success "Homebrew step done"
 
