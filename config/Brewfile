@@ -47,6 +47,7 @@ brew "zsh-autosuggestions"
 brew "zsh-syntax-highlighting"
 
 # Modern CLI tools
+brew "bash" # used by Claude Code, see CLAUDE_CODE_SHELL in config/claude/settings.json
 brew "starship"
 brew "zoxide"
 brew "bat"
