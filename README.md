@@ -126,7 +126,7 @@ yq -o json docker-compose.yml
 
 |                | Via      | Notes                                                                                       |
 | -------------- | -------- | ------------------------------------------------------------------------------------------- |
-| PHP + Composer | Homebrew | `brew upgrade php composer`                                                                 |
+| PHP + Composer | Homebrew | `bin/update`, then pick the version in PHP Monitor                                          |
 | Node.js        | fnm      | `fnm install --lts`, `fnm use 20`, `fnm list`                                               |
 | **DDEV**       | Homebrew | Primary. Docker, per-project PHP, DB, services                                              |
 | Laravel Valet  | Composer | Optional, lighter, one global PHP. `composer global require laravel/valet && valet install` |
