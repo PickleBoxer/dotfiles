@@ -54,9 +54,11 @@ The folder picks the GitHub account, so repos need no setup of their own:
 |---|---|---|
 | Commit email and signing key | `home/.gitconfig`, `id_ed25519` | `home/.gitconfig-personal`, `id_ed25519_personal` |
 | SSH | `github.com` → work key | `git@github.com:` rewritten to the `github-PickleBoxer.com` alias → personal key |
-| `gh` and HTTPS git | active `gh` account | `GH_TOKEN` from `config/direnv/personal.envrc` |
+| `gh` and HTTPS git | `GH_TOKEN` from `config/direnv/work.envrc` (`~/dev/code/.envrc`) | `GH_TOKEN` from `config/direnv/personal.envrc` (nearer, so it wins) |
 
 A repo with a PickleBoxer remote gets the personal identity anywhere, `~/.dotfiles` included. Don't set `user.email` in a repo: it overrides the folder.
+
+The `GH_TOKEN` part needs a shell with direnv (Ghostty, Herdr and VS Code terminals). GUI apps and Herdr mods use the active `gh` account, so keep `maticvertacnik` active. A repo with its own `.envrc` needs `source_up` at the top to keep the folder account. Git identity, signing and SSH come from git config and work in every app.
 
 ---
 
