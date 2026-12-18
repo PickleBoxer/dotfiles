@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Dark 2026",
+  "version": "1.0",
+  "description": "Matches the Herdr dark-2026 theme.",
+  "theme": {
+    "colors": {
+      "frame": [0, 0, 0],
+      "frame_inactive": [0, 0, 0],
+      "frame_incognito": [0, 0, 0],
+      "frame_incognito_inactive": [0, 0, 0],
+      "toolbar": [23, 23, 23],
+      "toolbar_text": [201, 209, 217],
+      "toolbar_button_icon": [201, 209, 217],
+      "tab_text": [201, 209, 217],
+      "tab_background_text": [139, 148, 158],
+      "tab_background_text_inactive": [139, 148, 158],
+      "bookmark_text": [201, 209, 217],
+      "omnibox_background": [14, 14, 14],
+      "omnibox_text": [201, 209, 217],
+      "ntp_background": [0, 0, 0],
+      "ntp_text": [201, 209, 217],
+      "ntp_link": [59, 142, 234]
+    }
+  }
+}
