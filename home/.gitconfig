@@ -60,5 +60,7 @@
 	path = ~/.gitconfig-personal
 [includeIf "hasconfig:remote.*.url:git@github-PickleBoxer.com:*/**"]
 	path = ~/.gitconfig-personal
+[includeIf "hasconfig:remote.*.url:git@github.com:PickleBoxer/**"]
+	path = ~/.gitconfig-personal
 [includeIf "hasconfig:remote.*.url:https://github.com/PickleBoxer/**"]
 	path = ~/.gitconfig-personal

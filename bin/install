@@ -56,6 +56,16 @@ mkdir -p ~/.config/git && ln -sf ~/.dotfiles/config/git/allowed_signers ~/.confi
 ln -sf ~/.dotfiles/home/.global-gitignore ~/.global-gitignore
 success "Git configured"
 
+# SSH config: work key for github.com, personal key for the github-PickleBoxer.com alias
+step "Configuring SSH"
+mkdir -p ~/.ssh && chmod 700 ~/.ssh
+if [ -f ~/.ssh/config ] && [ ! -L ~/.ssh/config ]; then
+    mv ~/.ssh/config ~/.ssh/config.bak-$(date +%Y%m%d%H%M%S)
+    warn "Moved the existing ~/.ssh/config aside"
+fi
+ln -sf ~/.dotfiles/home/.ssh/config ~/.ssh/config
+success "SSH configured"
+
 # Symlinks
 step "Creating symlinks"
 rm -f ~/.zshrc ~/.mackup.cfg
@@ -103,6 +113,13 @@ success "Taps trusted"
 step "Installing packages from Brewfile"
 brew bundle --file=~/.dotfiles/config/Brewfile || warn "Some packages failed (likely already installed)"
 success "Brewfile processed"
+
+# Personal folder: git switches identity there (~/.gitconfig), direnv switches gh to PickleBoxer
+step "Configuring personal folder"
+mkdir -p ~/dev/code/personal
+ln -sf ~/.dotfiles/config/direnv/personal.envrc ~/dev/code/personal/.envrc
+direnv allow ~/dev/code/personal || warn "direnv allow failed"
+success "Personal folder configured"
 
 # The Brewfile links no PHP version, so choose one unless PHP Monitor already did
 command -v php &>/dev/null || brew link --overwrite --force shivammathur/php/php@8.5 || warn "No PHP version linked"
@@ -196,6 +213,7 @@ echo ""
 success "Installation complete!"
 echo ""
 step "Next steps:"
+echo "  • Finish the New Mac checklist in README.md (SSH keys on GitHub, gh logins, personal repos)"
 echo "  • Restore settings: mackup restore (if you have backups)"
 echo "  • Customize aliases: ~/.dotfiles-custom/shell/.aliases"
 echo "  • Set font in Terminal.app to JetBrainsMono Nerd Font for best experience"

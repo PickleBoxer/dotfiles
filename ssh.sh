@@ -1,44 +1,53 @@
 #!/bin/sh
 
-# Usage: sh ssh.sh your@email.com
-# Or via curl: curl -fsSL https://raw.githubusercontent.com/maticvertacnik/dotfiles/main/ssh.sh | sh -s your@email.com
+# Creates the work and personal SSH keys. ~/.ssh/config comes from bin/install.
+# Usage: sh ssh.sh work@email.com personal@email.com
+# Or via curl: curl -fsSL https://raw.githubusercontent.com/PickleBoxer/dotfiles/main/ssh.sh | sh -s work@email.com personal@email.com
 
-EMAIL="$1"
+WORK_EMAIL="$1"
+PERSONAL_EMAIL="$2"
 
-if [ -z "$EMAIL" ]; then
-    printf "Enter your email address: "
-    read -r EMAIL
+if [ -z "$WORK_EMAIL" ]; then
+    printf "Work email (maticvertacnik account): "
+    read -r WORK_EMAIL < /dev/tty
 fi
 
-if [ -z "$EMAIL" ]; then
-    echo "Error: email address is required."
+if [ -z "$PERSONAL_EMAIL" ]; then
+    printf "Personal email (PickleBoxer account): "
+    read -r PERSONAL_EMAIL < /dev/tty
+fi
+
+if [ -z "$WORK_EMAIL" ] || [ -z "$PERSONAL_EMAIL" ]; then
+    echo "Error: both email addresses are required."
     exit 1
 fi
 
-if [ -f ~/.ssh/id_ed25519 ]; then
-    echo "SSH key already exists at ~/.ssh/id_ed25519, skipping generation."
-else
-    echo "Generating a new SSH key for $EMAIL..."
-    # https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key
-    ssh-keygen -t ed25519 -C "$EMAIL" -f ~/.ssh/id_ed25519
-fi
+mkdir -p ~/.ssh
+chmod 700 ~/.ssh
 
-# Write SSH config if not already present
-if [ ! -f ~/.ssh/config ]; then
-    touch ~/.ssh/config
-fi
+# https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key
+make_key() {
+    if [ -f "$1" ]; then
+        echo "SSH key already exists at $1, skipping generation."
+    else
+        echo "Generating $1 for $2..."
+        ssh-keygen -t ed25519 -C "$2" -f "$1" < /dev/tty
+    fi
+    # Saves the passphrase to the macOS Keychain
+    ssh-add --apple-use-keychain "$1" 2>/dev/null || ssh-add "$1"
+}
 
-if ! grep -q "id_ed25519" ~/.ssh/config; then
-    printf "Host *\n  AddKeysToAgent yes\n  UseKeychain yes\n  IdentityFile ~/.ssh/id_ed25519\n" >> ~/.ssh/config
-fi
-
-# Add key to the running SSH agent and save passphrase to macOS Keychain
-ssh-add --apple-use-keychain ~/.ssh/id_ed25519 2>/dev/null || ssh-add ~/.ssh/id_ed25519
-
-echo "Key added to SSH agent."
+make_key ~/.ssh/id_ed25519 "$WORK_EMAIL"
+make_key ~/.ssh/id_ed25519_personal "$PERSONAL_EMAIL"
 
 echo ""
-echo "SSH key ready. Copy your public key and add it to GitHub:"
-echo "https://github.com/settings/ssh/new"
+echo "Add each public key to its GitHub account twice, as an Authentication key and as a Signing key:"
+echo "  https://github.com/settings/ssh/new"
 echo ""
-pbcopy < ~/.ssh/id_ed25519.pub 2>/dev/null && echo "Public key copied to clipboard!" || cat ~/.ssh/id_ed25519.pub
+echo "Work (maticvertacnik):"
+cat ~/.ssh/id_ed25519.pub
+echo ""
+echo "Personal (PickleBoxer):"
+cat ~/.ssh/id_ed25519_personal.pub
+echo ""
+pbcopy < ~/.ssh/id_ed25519.pub 2>/dev/null && echo "Work public key copied to clipboard."

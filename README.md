@@ -16,26 +16,47 @@ macOS dotfiles for Laravel/PHP work: fast Rust CLI tools, a Starship prompt, and
 ## Install
 
 ```bash
-# 1. SSH key (skip if you have one): creates ed25519, adds to keychain, copies pubkey
-curl -fsSL https://raw.githubusercontent.com/PickleBoxer/dotfiles/main/ssh.sh | sh -s your@email.com
+# 1. SSH keys (skips keys that exist): work id_ed25519 and personal id_ed25519_personal, both in the keychain
+curl -fsSL https://raw.githubusercontent.com/PickleBoxer/dotfiles/main/ssh.sh | sh -s work@email.com personal@email.com
 
 # 2. Clone and install (idempotent, safe to re-run)
 git clone git@github.com:PickleBoxer/dotfiles.git ~/.dotfiles
-git clone git@github.com:PickleBoxer/dotfiles-custom.git ~/.dotfiles-custom   # private, optional
+GIT_SSH_COMMAND="ssh -i ~/.ssh/id_ed25519_personal -o IdentitiesOnly=yes" \
+  git clone git@github.com:PickleBoxer/dotfiles-custom.git ~/.dotfiles-custom   # private, optional
 cd ~/.dotfiles && bin/install
 ```
 
 > [!TIP]
-> Clone `dotfiles-custom` **before** `bin/install` so private skills and shell settings link on the first run. Later works too: the sync job picks it up within a minute.
-
-> [!NOTE]
-> Paste the copied key into [GitHub SSH settings](https://github.com/settings/ssh/new). Optional afterwards: `mackup restore` to restore app settings.
+> Clone `dotfiles-custom` **before** `bin/install` so private skills and shell settings link on the first run. Later works too: the sync job picks it up within a minute. It needs the personal key because `~/.ssh/config` doesn't exist yet.
 
 AI setup only, without the rest:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/PickleBoxer/dotfiles/main/bin/install-claude-code | bash
 ```
+
+### New Mac checklist
+
+Not in dotfiles, so do these by hand:
+
+1. **SSH keys.** Copy `~/.ssh/id_ed25519*` from the old Mac, or let `ssh.sh` make new ones. Add each public key to its GitHub account twice, as an Authentication key and as a Signing key: work to `maticvertacnik`, personal to `PickleBoxer`.
+2. **gh logins.** `gh auth login` once per account, then `gh auth switch --user maticvertacnik` so work is active.
+3. **Personal repos.** Clone into `~/dev/code/personal/`: `git clone git@github.com:PickleBoxer/<repo>.git`.
+4. **Chrome theme.** `chrome://extensions` → Developer mode → Load unpacked → `~/.dotfiles/config/chrome-theme`.
+5. **Check.** In a personal repo, `git config user.email` shows the personal email and `gh api user -q .login` shows `PickleBoxer`. Elsewhere you get the work ones.
+6. Optional: `mackup restore` for app settings.
+
+## Git accounts
+
+The folder picks the GitHub account, so repos need no setup of their own:
+
+| | Work (default) | Personal (`~/dev/code/personal/`) |
+|---|---|---|
+| Commit email and signing key | `home/.gitconfig`, `id_ed25519` | `home/.gitconfig-personal`, `id_ed25519_personal` |
+| SSH | `github.com` → work key | `git@github.com:` rewritten to the `github-PickleBoxer.com` alias → personal key |
+| `gh` and HTTPS git | active `gh` account | `GH_TOKEN` from `config/direnv/personal.envrc` |
+
+A repo with a PickleBoxer remote gets the personal identity anywhere, `~/.dotfiles` included. Don't set `user.email` in a repo: it overrides the folder.
 
 ---
 
