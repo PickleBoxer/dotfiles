@@ -37,8 +37,8 @@ sudo -v
 # Start
 touch ~/.hushlogin
 
-# Create dev directory
-mkdir -p ~/dev/code
+# Create dev directories (~/dev/chat: Claude Code for general questions, see `ask`)
+mkdir -p ~/dev/code ~/dev/chat
 
 # Check if Xcode Command Line Tools are installed
 if ! xcode-select -p &>/dev/null; then

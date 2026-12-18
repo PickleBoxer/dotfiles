@@ -121,6 +121,7 @@ Conductor's terminal can't render Nerd Font glyphs. `.zshrc` and `.aliases` dete
 | <kbd>Ctrl</kbd>+<kbd>T</kbd> | Fuzzy file (skips gitignored files)         |
 | <kbd>Alt</kbd>+<kbd>C</kbd>  | Fuzzy `cd` (left Option in Ghostty)         |
 | `a` · `c` · `p`              | `php artisan` · `claude` · Pest/PHPUnit     |
+| `ask` · `ask "question"`     | Claude Code in `~/dev/chat`, outside repos  |
 | `..` · `...` · `....`        | Up one, two or three directories            |
 | `ll` · `lt` · `lta`          | Long list · tree · tree with hidden files   |
 | `g` · `d`                    | `git` · `docker`                            |

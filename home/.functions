@@ -120,6 +120,12 @@ function claude-yolo() {
   claude --dangerously-skip-permissions "$@"
 }
 
+# General questions in Claude Code, away from any repo: `ask` or `ask "question"`.
+# The subshell leaves this shell where it was.
+function ask() {
+  (cd ~/dev/chat && claude "$@")
+}
+
 function git-prune-local() {
   git fetch -p && git branch -vv | grep ': gone]' | awk '{print $1}' | xargs git branch -D
 }
