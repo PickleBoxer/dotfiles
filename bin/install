@@ -51,6 +51,8 @@ fi
 # Git configuration
 step "Configuring Git"
 ln -sf ~/.dotfiles/home/.gitconfig ~/.gitconfig
+ln -sf ~/.dotfiles/home/.gitconfig-personal ~/.gitconfig-personal
+mkdir -p ~/.config/git && ln -sf ~/.dotfiles/config/git/allowed_signers ~/.config/git/allowed_signers
 ln -sf ~/.dotfiles/home/.global-gitignore ~/.global-gitignore
 success "Git configured"
 

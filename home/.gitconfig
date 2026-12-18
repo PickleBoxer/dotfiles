@@ -53,3 +53,12 @@
 [credential "https://gist.github.com"]
 	helper =
 	helper = !/opt/homebrew/bin/gh auth git-credential
+[gpg "ssh"]
+	allowedSignersFile = ~/.config/git/allowed_signers
+# Personal identity: by folder, and for PickleBoxer repos anywhere. Keep last so it overrides [user].
+[includeIf "gitdir:~/dev/code/personal/"]
+	path = ~/.gitconfig-personal
+[includeIf "hasconfig:remote.*.url:git@github-PickleBoxer.com:*/**"]
+	path = ~/.gitconfig-personal
+[includeIf "hasconfig:remote.*.url:https://github.com/PickleBoxer/**"]
+	path = ~/.gitconfig-personal

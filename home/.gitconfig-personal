@@ -1,0 +1,8 @@
+# Personal (PickleBoxer) identity, included by ~/.gitconfig for
+# ~/dev/code/personal/ and for any repo with a PickleBoxer remote.
+[user]
+	email = matic.vertacnik@icloud.com
+	signingkey = ~/.ssh/id_ed25519_personal.pub
+# The github.com host in ~/.ssh/config offers the work key first; the alias only has the personal one.
+[url "git@github-PickleBoxer.com:"]
+	insteadOf = git@github.com:
