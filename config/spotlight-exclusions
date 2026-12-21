@@ -10,3 +10,10 @@
 
 # VS Code workspace storage, extension state and history
 ~/Library/Application Support/Code
+
+# pnpm's global package store; rewritten on every pnpm install
+~/Library/pnpm
+
+# Command Line Tools SDK headers and simulators (~145k files), re-indexed on
+# every CLT update. Nothing here is worth finding through Spotlight.
+/Library/Developer
