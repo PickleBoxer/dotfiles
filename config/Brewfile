@@ -82,7 +82,6 @@ brew "libmemcached" # required by shivammathur/extensions/memcached in bin/insta
 brew "shivammathur/php/php", link: false
 brew "shivammathur/php/php@8.5", link: :overwrite
 brew "shivammathur/php/php@8.4"
-cask "temurin@25"
 
 # Fonts
 cask "font-meslo-lg-nerd-font"

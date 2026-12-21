@@ -74,16 +74,10 @@ ssh-add --apple-use-keychain 2>/dev/null
 # Xdebug
 export XDEBUG_CONFIG="idekey=VSCODE"
 
-# Java and Android
-export JAVA_HOME="$(/usr/libexec/java_home -v 25 2>/dev/null)"
-export ANDROID_HOME="$HOME/Library/Android/sdk"
-
 # Paths, highest priority first (-U drops duplicates, e.g. in nested shells)
 typeset -U path
 path=(
     "$HOME/.local/bin"
-    "$ANDROID_HOME/platform-tools"
-    "$ANDROID_HOME/emulator"
     "$HOME/bin"
     "$HOME/.config/phpmon/bin"
     /usr/local/bin
