@@ -367,6 +367,22 @@ Sourced by `.zshrc`, not linked: `home/.aliases`, `home/.functions`, `home/.expo
 </details>
 
 <details>
+<summary><b>Spotlight exclusions</b></summary>
+
+Folders in [`config/spotlight-exclusions`](config/spotlight-exclusions) stay out of Spotlight (`~/dev`, VS Code data, the pnpm store, `/Library/Developer`). It edits the same list as System Settings > Spotlight > Search Privacy.
+
+| To                       | Run                                                                                   |
+| ------------------------ | ------------------------------------------------------------------------------------- |
+| Add a folder for good    | Add a line to the config, then `exclude-from-spotlight`                               |
+| Add on this Mac only     | `exclude-from-spotlight add <dir>`                                                    |
+| Remove a folder          | `exclude-from-spotlight remove <dir>`, and delete its line from the config if present |
+| See what's excluded      | `exclude-from-spotlight list`                                                         |
+
+Deleting a line alone does nothing: the script only adds, so it never undoes exclusions made in System Settings. Hidden folders, `~/Library/Caches` and temp folders are already skipped by Spotlight. The `.metadata_never_index` marker file no longer works.
+
+</details>
+
+<details>
 <summary><b>Syncing from upstream (freekmurze/dotfiles)</b></summary>
 
 `main` merges `upstream/main`, so merge commits record which upstream commits are handled.
