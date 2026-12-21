@@ -1,60 +1,116 @@
-#!/bin/bash
-#
-# Keep data heavy directories out of the Spotlight index
-# Can be run independently or as part of full dotfiles setup
-#
-# Spotlight skips any directory containing a .metadata_never_index file,
-# along with everything below it. Xcode ships the same marker in DerivedData.
-# Local database directories are the worst offenders: they hold hundreds of
-# thousands of binary files that get rewritten constantly, so the indexer
-# never stops re-reading them.
-#
-# Directories are created when missing, so a fresh machine is covered before
-# the app in question ever writes its first file.
+#!/usr/bin/swift
+//
+// Keep folders out of Spotlight via its Search Privacy list
+//
+// Usage:
+//   exclude-from-spotlight                 add every folder in config/spotlight-exclusions
+//   exclude-from-spotlight list            print the current Search Privacy list
+//   exclude-from-spotlight add <folder>    exclude one folder
+//   exclude-from-spotlight remove <folder> stop excluding one folder
+//
+// Calls the private CoreServices functions that System Settings uses
+// (approach from github.com/mattt/mdexclude). Every change is read back and
+// must leave all other entries in place. If a macOS update drops the
+// functions, the script exits with status 3 and changes nothing.
+//
+// Removing a line from the config does not remove the exclusion; run `remove`.
+// The .metadata_never_index marker file is ignored by current macOS.
 
-set -e
+import Foundation
 
-# Colors
-BLUE='\033[0;34m'
-GREEN='\033[0;32m'
-YELLOW='\033[1;33m'
-RED='\033[0;31m'
-NC='\033[0m'
+let config = NSString("~/.dotfiles/config/spotlight-exclusions").expandingTildeInPath
 
-step() { echo ""; echo -e "${BLUE}➜${NC} $1"; }
-success() { echo -e "${GREEN}✓${NC} $1"; }
-warn() { echo -e "${YELLOW}⚠${NC} $1"; }
-error() { echo -e "${RED}✗${NC} $1"; exit 1; }
+func say(_ symbol: String, _ color: String, _ text: String) {
+    print("\u{1B}[\(color)m\(symbol)\u{1B}[0m \(text)")
+}
+func ok(_ text: String) { say("✓", "0;32", text) }
+func warn(_ text: String) { say("⚠", "1;33", text) }
+func fail(_ text: String, status: Int32 = 1) -> Never {
+    say("✗", "0;31", text)
+    exit(status)
+}
 
-# Add new entries here. Local databases and build artifact directories are the
-# usual candidates. Paths that already live outside the index (~/Library/Caches,
-# ~/Library/Containers, /opt/homebrew) need no marker.
-EXCLUDED_DIRS=(
-    "$HOME/Library/Application Support/com.tinyapp.DBngin"
-)
+typealias CopyExclusionList = @convention(c) () -> Unmanaged<CFTypeRef>?
+typealias SetExclusion = @convention(c) (CFString, UInt8) -> Int32
 
-echo ""
-echo "Spotlight Exclusions"
-echo "===================="
+guard let handle = dlopen("/System/Library/Frameworks/CoreServices.framework/CoreServices", RTLD_NOW),
+    let copySymbol = dlsym(handle, "_MDCopyExclusionList"),
+    let setSymbol = dlsym(handle, "_MDSetExclusion")
+else { fail("This macOS version has no Spotlight exclusion functions", status: 3) }
+let copyExclusionList = unsafeBitCast(copySymbol, to: CopyExclusionList.self)
+let setExclusion = unsafeBitCast(setSymbol, to: SetExclusion.self)
 
-step "Marking directories as never indexed"
-for dir in "${EXCLUDED_DIRS[@]}"; do
-    if ! mkdir -p "$dir" 2>/dev/null; then
-        warn "Could not create ${dir/#$HOME/\~}"
-        continue
-    fi
+func exclusions() -> [String] {
+    for attempt in 1...3 {
+        if let list = copyExclusionList()?.takeRetainedValue() as? [String] { return list }
+        usleep(useconds_t(100_000 * attempt))
+    }
+    fail("Could not read the Search Privacy list")
+}
 
-    if ! touch "$dir/.metadata_never_index" 2>/dev/null; then
-        warn "Could not mark ${dir/#$HOME/\~}"
-        continue
-    fi
+// Search Privacy stores absolute paths with symlinks resolved.
+func resolve(_ path: String) -> String? {
+    let url = URL(fileURLWithPath: NSString(string: path).expandingTildeInPath)
+        .standardizedFileURL.resolvingSymlinksInPath()
+    var isDir: ObjCBool = false
+    guard FileManager.default.fileExists(atPath: url.path, isDirectory: &isDir), isDir.boolValue
+    else { return nil }
+    return url.path
+}
 
-    success "${dir/#$HOME/\~}"
-done
+func display(_ path: String) -> String {
+    let home = NSHomeDirectory()
+    return path.hasPrefix(home) ? "~" + path.dropFirst(home.count) : path
+}
 
-echo ""
-warn "Markers only prevent future indexing."
-echo "  Entries already in the index stay until the folder is added to"
-echo "  System Settings > Spotlight > Search Privacy, which purges them."
-echo "  That list is protected by SIP and cannot be scripted."
-echo ""
+/// Returns false when the folder was already in the requested state.
+func change(_ path: String, exclude: Bool) -> Bool {
+    let before = exclusions()
+    if before.contains(path) == exclude { return false }
+    let status = setExclusion(path as CFString, exclude ? 1 : 0)
+    guard status == 0 else { fail("Spotlight refused \(display(path)) (status \(status))") }
+    let after = exclusions()
+    guard after.contains(path) == exclude else { fail("Change to \(display(path)) did not apply") }
+    let lost = before.filter { $0 != path && !after.contains($0) }
+    guard lost.isEmpty else { fail("Other entries disappeared: \(lost.joined(separator: ", "))") }
+    return true
+}
+
+func folderArgument() -> String {
+    let args = CommandLine.arguments
+    guard args.count == 3 else { fail("Usage: exclude-from-spotlight \(args[1]) <folder>") }
+    guard let path = resolve(args[2]) else { fail("Not a folder: \(args[2])") }
+    return path
+}
+
+let args = CommandLine.arguments
+switch args.count > 1 ? args[1] : "apply" {
+case "list":
+    exclusions().forEach { print(display($0)) }
+
+case "add":
+    let path = folderArgument()
+    change(path, exclude: true) ? ok("Excluded \(display(path))") : ok("Already excluded \(display(path))")
+
+case "remove":
+    let path = folderArgument()
+    change(path, exclude: false) ? ok("Removed \(display(path))") : ok("Was not excluded \(display(path))")
+
+case "apply":
+    guard let text = try? String(contentsOfFile: config, encoding: .utf8) else {
+        fail("Cannot read \(display(config))")
+    }
+    print("\nSpotlight Exclusions\n====================")
+    let entries = text.split(separator: "\n").map { $0.trimmingCharacters(in: .whitespaces) }
+        .filter { !$0.isEmpty && !$0.hasPrefix("#") }
+    for entry in entries {
+        guard let path = resolve(entry) else {
+            warn("Skipped \(entry): not a folder")
+            continue
+        }
+        change(path, exclude: true) ? ok("Excluded \(display(path))") : ok("Already excluded \(display(path))")
+    }
+
+default:
+    fail("Unknown command \(args[1]). Use list, add <folder> or remove <folder>.")
+}

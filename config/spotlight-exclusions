@@ -1,0 +1,12 @@
+# Folders kept out of Spotlight (System Settings > Spotlight > Search Privacy).
+# Applied by bin/exclude-from-spotlight, which bin/install runs. One folder per line.
+#
+# Spotlight already skips hidden folders (~/.claude, ~/.npm, ...), ~/Library/Caches
+# and ~/Library/Containers, so they don't need to be listed.
+
+# Repos: node_modules, vendor and .git are ~85% of the files and churn on every
+# install or checkout. Search code with rg, fd or the editor instead.
+~/dev
+
+# VS Code workspace storage, extension state and history
+~/Library/Application Support/Code

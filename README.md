@@ -362,7 +362,7 @@ Sourced by `.zshrc`, not linked: `home/.aliases`, `home/.functions`, `home/.expo
 | `link-private-skills`      | Link private skills, excluded from git                                                                           |
 | `install-agent-skill-sync` | Background job keeping skill links current                                                                       |
 | `conductor-merge`          | Fast-forward the Conductor workspace branch into `main`. `--push` also pushes, clearing Conductor's Changes view |
-| `exclude-from-spotlight`   | Drop `.metadata_never_index` in data-heavy dirs so `mds_stores` stays idle                                       |
+| `exclude-from-spotlight`   | Add `config/spotlight-exclusions` to Spotlight Search Privacy. Also `list`, `add <dir>`, `remove <dir>`          |
 
 </details>
 
