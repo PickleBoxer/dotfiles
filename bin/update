@@ -74,6 +74,13 @@ fi
 try composer global update
 success "Composer step done"
 
+# Back up app settings listed in macos/.mackup.cfg to iCloud
+if command -v mackup &>/dev/null; then
+    step "Backing up app settings (Mackup)"
+    try mackup backup --force
+    success "Mackup step done"
+fi
+
 # Reload shell config
 echo ""
 if [ ${#failed[@]} -gt 0 ]; then
