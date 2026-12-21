@@ -179,7 +179,7 @@ echo 'brew "tree"' >> ~/.dotfiles/config/Brewfile && brew bundle --file=~/.dotfi
 
 | Group                        | Packages                                                                                                                                               |
 | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Core                         | node, php, php@8.4, composer, pkgconf, wget, ncdu, hub, gh, ack, doctl, 1password-cli, git-secret, imagemagick, yarn, ghostscript, mackup, mkcert, bun |
+| Core                         | node, php, php@8.4, composer, pkgconf, wget, ncdu, gh, ack, doctl, 1password-cli, git-secret, imagemagick, yarn, ghostscript, mackup, mkcert, bun      |
 | Local dev                    | ddev, phpmon                                                                                                                                           |
 | Apps                         | ghostty, herdr-app, google-chrome, slack, tableplus, visual-studio-code, dbngin, github, httpie-desktop, imageoptim, tinkerwell, the-unarchiver, vlc   |
 | Modern CLI                   | starship, zoxide, bat, eza, ripgrep, fd, git-delta, fnm, fzf, direnv, jq, yq, bottom, mas, tree, trash, uv, coreutils, gnu-sed, bash                   |

@@ -48,7 +48,15 @@ bindkey -s "^[Oo" "/"
 # Homebrew's site-functions are already added by brew shellenv.
 fpath=("$HOME/.local/share/zsh/site-functions" $fpath)
 autoload -Uz compinit
-compinit
+# Full security check (compaudit) at most once a day; otherwise trust the dump.
+# touch because compinit only rewrites the dump when fpath changes.
+_zcompdump_stale=(${ZDOTDIR:-$HOME}/.zcompdump(N.mh+24))
+if [[ ! -f ${ZDOTDIR:-$HOME}/.zcompdump || -n $_zcompdump_stale ]]; then
+    compinit && touch ${ZDOTDIR:-$HOME}/.zcompdump
+else
+    compinit -C
+fi
+unset _zcompdump_stale
 
 # Load dotfiles
 for file in ~/.dotfiles/home/.{exports,aliases,functions}; do
@@ -61,15 +69,10 @@ for file in ~/.dotfiles-custom/shell/.{exports,aliases,functions,zshrc}; do
 done
 unset file
 
-# Hub alias
-command -v hub &>/dev/null && eval "$(hub alias -s)"
-
 # NPM
 NPM_PACKAGES="${HOME}/.npm-packages"
 export MANPATH="${MANPATH-$(manpath)}:$NPM_PACKAGES/share/man"
-
-# SSH keys
-ssh-add --apple-use-keychain 2>/dev/null
+typeset -U manpath # nested shells would append the npm man dir again
 
 # Xdebug
 export XDEBUG_CONFIG="idekey=VSCODE"
