@@ -92,8 +92,3 @@ if command -v bat &> /dev/null; then
 fi
 
 alias grep="grep --color=auto"
-
-if command -v btm &> /dev/null; then
-    alias htop="btm"
-    alias top="btm"
-fi

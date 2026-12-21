@@ -76,8 +76,7 @@ The `GH_TOKEN` part needs a shell with direnv (Ghostty, Herdr and VS Code termin
 | ripgrep (`rg`)                  | grep            | 5-10x faster, respects `.gitignore`           |
 | fd                              | find            | Simpler syntax, ~10x faster                   |
 | git-delta                       | diff            | Side-by-side, highlighted diffs               |
-| bottom (`btm`)                  | top / htop      | Graphs, better UI                             |
-| jq / yq                         |                 | JSON / YAML processing                        |
+| jq                              |                 | JSON processing                               |
 
 Nerd Fonts install via the Brewfile. QuickLook plugins preview code, markdown, JSON, CSV, patches, and archives in Finder.
 
@@ -128,18 +127,15 @@ Conductor's terminal can't render Nerd Font glyphs. `.zshrc` and `.aliases` dete
 | `gcm` · `gcam` · `gcad`      | Commit · commit all tracked · amend all     |
 | `mfs`                        | `php artisan migrate:fresh --seed`          |
 | `nah`                        | `git reset --hard; git clean -df`           |
-| `btm`                        | System monitor (aliased from `top`/`htop`)  |
 | `bin/update`                 | Update dotfiles, Homebrew, npm, Composer    |
 
 <details>
-<summary><b>jq / yq examples</b></summary>
+<summary><b>jq examples</b></summary>
 
 ```bash
 curl api.github.com/users/PickleBoxer | jq
 cat composer.json | jq '.require'
 php artisan tinker --execute="echo json_encode(User::first());" | jq
-yq '.jobs' .github/workflows/ci.yml
-yq -o json docker-compose.yml
 ```
 
 </details>
@@ -179,12 +175,12 @@ echo 'brew "tree"' >> ~/.dotfiles/config/Brewfile && brew bundle --file=~/.dotfi
 
 | Group                        | Packages                                                                                                                                               |
 | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Core                         | node, php, php@8.4, composer, pkgconf, wget, ncdu, gh, ack, doctl, 1password-cli, git-secret, imagemagick, yarn, ghostscript, mackup, mkcert, bun      |
+| Core                         | node, php, php@8.4, composer, pkgconf, gh, 1password-cli, git-secret, imagemagick, yarn, ghostscript, mackup, mole, subversion, mkcert, bun             |
 | Local dev                    | ddev, phpmon                                                                                                                                           |
-| Apps                         | ghostty, herdr-app, google-chrome, slack, tableplus, visual-studio-code, dbngin, github, httpie-desktop, imageoptim, tinkerwell, the-unarchiver, vlc   |
-| Modern CLI                   | starship, zoxide, bat, eza, ripgrep, fd, git-delta, fnm, fzf, direnv, jq, yq, bottom, mas, tree, trash, uv, coreutils, gnu-sed, bash                   |
+| Apps                         | ghostty, herdr-app, google-chrome, slack, tableplus, visual-studio-code, github, httpie-desktop, imageoptim                                             |
+| Modern CLI                   | starship, zoxide, bat, eza, ripgrep, fd, git-delta, fnm, fzf, direnv, jq, mas, tree, uv, coreutils, gnu-sed, bash                                       |
 | Zsh                          | zsh-autosuggestions, zsh-syntax-highlighting                                                                                                           |
-| Fonts                        | font-meslo-lg-nerd-font, font-jetbrains-mono(-nerd-font), font-fira-code(-nerd-font), font-open-sans, font-roboto, font-bitter, font-lato              |
+| Fonts                        | font-jetbrains-mono(-nerd-font), font-open-sans, font-roboto, font-bitter, font-lato                                                                    |
 | QuickLook                    | qlmarkdown, betterzip, suspicious-package                                                                                                              |
 | PHP extensions _(prompted)_  | imagick, memcached, xdebug, redis                                                                                                                      |
 | Global Composer _(prompted)_ | laravel/pint, laravel/envoy, laravel/installer, spatie/phpunit-watcher                                                                                 |
