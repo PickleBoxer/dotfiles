@@ -339,6 +339,7 @@ vim ~/.dotfiles-custom/claude/skills/my-skill/SKILL.md
 | `.agents/skills/*`                                      | `config/claude/skills/*`                |
 | `.config/ghostty/{config,themes}`                       | `config/ghostty/`                       |
 | `.config/herdr-app/{settings,themes/dark-2026}.json`    | `config/herdr/`                         |
+| `.config/herdr-app/AGENTS.local.md`                     | `config/herdr/AGENTS.local.md`          |
 | `.config/herdr-core/config.toml`                        | `config/herdr/core.toml`                |
 | `bin/php-format`                                        | `bin/php-format`                        |
 | `.ddev/homeadditions/{.gitconfig,.ssh/id_ed25519.pub}`  | `~/.gitconfig`, `~/.ssh/id_ed25519.pub` |
