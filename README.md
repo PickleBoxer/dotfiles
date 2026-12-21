@@ -200,7 +200,7 @@ config/claude/
 ├── rules/          always-loaded rules (commit conventions)
 ├── agents/         custom subagents
 ├── hooks/          hook scripts, called by path from settings.json
-└── skills/         5 skills
+└── skills/         6 skills
 ```
 
 ### Skills
@@ -208,7 +208,7 @@ config/claude/
 | Area             | Skills                                                                                |
 | ---------------- | ------------------------------------------------------------------------------------- |
 | Laravel / PHP    | `spatie-guidelines` · `laravel-inertia-react-structure` · `speeding-up-laravel-tests` |
-| Tools            | `code-snippet-images` · `herdr`                                                       |
+| Tools            | `code-snippet-images` · `herdr-agents` · `herdr-app`                                  |
 
 <details>
 <summary><b>What each skill does</b></summary>
@@ -217,7 +217,8 @@ config/claude/
 - `laravel-inertia-react-structure`: frontend structure for Inertia + React
 - `speeding-up-laravel-tests`: diagnose slow Pest suites
 - `code-snippet-images`: code screenshots for social and docs
-- `herdr`: run other agents and slow jobs in Herdr terminals with `hc`, inside or outside Herdr
+- `herdr-agents`: run helper agents and slow jobs in Herdr terminals with `hc`, inside or outside Herdr
+- `herdr-app`: drive the Herdr window and customize its layouts, keys, themes and mods
 
 </details>
 
@@ -242,7 +243,7 @@ flowchart TD
 
 ### Herdr orchestration
 
-Inside Herdr, a `SessionStart` hook (`hooks/herdr-context.sh`) tells Claude its `hc` terminal address and to load the `herdr` skill. Outside Herdr it prints nothing. The skill points to `hc --skill` and `herdr-app --skill`, so the manuals stay current with Herdr updates. Claude may start helper agents on its own when work splits into parallel parts. Start them in folders Claude already trusts, or they stop at the trust dialog.
+Inside Herdr, a `SessionStart` hook (`hooks/herdr-context.sh`) tells Claude its `hc` terminal address and which skill to load. Outside Herdr it prints nothing. `herdr-agents` covers `hc` (helper agents, slow jobs, remote machines) and `herdr-app` covers the window and Herdr's config. Both point to the manuals the binaries ship (`hc --skill`, `herdr-app --skill`), so the manuals stay current with Herdr updates. Claude may start helper agents on its own when work splits into parallel parts. Start them in folders Claude already trusts, or they stop at the trust dialog.
 
 ### Code intelligence
 
