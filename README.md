@@ -44,7 +44,7 @@ Not in dotfiles, so do these by hand:
 3. **Personal repos.** Clone into `~/dev/code/personal/`: `git clone git@github.com:PickleBoxer/<repo>.git`.
 4. **Chrome theme.** `chrome://extensions` → Developer mode → Load unpacked → `~/.dotfiles/config/chrome-theme`.
 5. **Check.** In a personal repo, `git config user.email` shows the personal email and `gh api user -q .login` shows `PickleBoxer`. Elsewhere you get the work ones.
-6. Optional: `mackup restore` for app settings.
+6. Optional: `mackup restore` for app settings (TablePlus, Stats). `bin/update` backs them up to iCloud; the list is in `macos/.mackup.cfg`.
 
 ## Git accounts
 
@@ -127,7 +127,7 @@ Conductor's terminal can't render Nerd Font glyphs. `.zshrc` and `.aliases` dete
 | `gcm` · `gcam` · `gcad`      | Commit · commit all tracked · amend all     |
 | `mfs`                        | `php artisan migrate:fresh --seed`          |
 | `nah`                        | `git reset --hard; git clean -df`           |
-| `bin/update`                 | Update dotfiles, Homebrew, npm, Composer    |
+| `bin/update`                 | Update dotfiles and tools, back up settings |
 
 <details>
 <summary><b>jq examples</b></summary>
@@ -175,12 +175,12 @@ echo 'brew "tree"' >> ~/.dotfiles/config/Brewfile && brew bundle --file=~/.dotfi
 
 | Group                        | Packages                                                                                                                                               |
 | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Core                         | node, php, php@8.4, composer, pkgconf, gh, 1password-cli, git-secret, imagemagick, yarn, ghostscript, mackup, mole, subversion, mkcert, bun             |
-| Local dev                    | ddev, phpmon                                                                                                                                           |
-| Apps                         | ghostty, herdr-app, google-chrome, slack, tableplus, visual-studio-code, github, httpie-desktop, imageoptim                                             |
-| Modern CLI                   | starship, zoxide, bat, eza, ripgrep, fd, git-delta, fnm, fzf, direnv, jq, mas, tree, uv, coreutils, gnu-sed, bash                                       |
+| Core                         | node, bun, git, gh, pkgconf, 1password-cli, git-secret, imagemagick, ghostscript, yarn, mackup, mole, subversion, mkcert, cloudflared, ngrok           |
+| Local dev                    | ddev, phpmon, php, php@8.5, php@8.4, composer, libmemcached                                                                                            |
+| Apps                         | ghostty, herdr-app, google-chrome, slack, tableplus, visual-studio-code, docker-desktop, postman, imageoptim, stats, xcode-build-server                |
+| Modern CLI                   | starship, zoxide, bat, eza, ripgrep, fd, git-delta, fnm, fzf, direnv, jq, mas, tree, uv, coreutils, grep, gnu-sed, bash                                |
 | Zsh                          | zsh-autosuggestions, zsh-syntax-highlighting                                                                                                           |
-| Fonts                        | font-jetbrains-mono(-nerd-font), font-open-sans, font-roboto, font-bitter, font-lato                                                                    |
+| Fonts                        | font-jetbrains-mono(-nerd-font), font-open-sans, font-roboto, font-bitter, font-lato                                                                   |
 | QuickLook                    | qlmarkdown, betterzip, suspicious-package                                                                                                              |
 | PHP extensions _(prompted)_  | imagick, memcached, xdebug, redis                                                                                                                      |
 | Global Composer _(prompted)_ | laravel/pint, laravel/envoy, laravel/installer, spatie/phpunit-watcher                                                                                 |
