@@ -103,6 +103,18 @@
     ],
     "defaultMode": "auto"
   },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/.dotfiles/config/claude/hooks/herdr-context.sh"
+          }
+        ]
+      }
+    ]
+  },
   "disableClaudeAiConnectors": true,
   "skillOverrides": {
     "simplify": "user-invocable-only",
