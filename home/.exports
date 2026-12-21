@@ -14,3 +14,6 @@ export MANPAGER="less -X"
 
 # Grep color is now handled by aliases (GREP_OPTIONS is deprecated)
 
+
+# Drop Homebrew cached downloads older than 30 days (default 120) on cleanup
+export HOMEBREW_CLEANUP_MAX_AGE_DAYS=30
