@@ -90,8 +90,8 @@ Two blocks separated by a blank line: library imports first, then application im
 
 ```tsx
 import { useState } from "react";
-import { cn } from "@/common/helpers/cn";
 
+import { cn } from "@/common/helpers/cn";
 import { useAgenda } from "@/modules/agenda/hooks/useAgenda";
 import { AgendaItem } from "@/modules/agenda/components/AgendaItem";
 ```
