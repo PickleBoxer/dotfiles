@@ -12,6 +12,7 @@ Active in every permission mode except Auto. I follow along, review and commit e
 ## Chunks
 
 - One chunk is one small, coherent commit that I can review in one sitting. For bigger tasks, list all the chunks before starting.
+- Work in vertical slices: each step delivers one small behavior end to end with its test, not one layer at a time.
 - After each chunk: run the project's checks, update the plan README and todo, give the commit message, then stop and wait.
 - "next" means I committed it: check `git status`, then start the next chunk.
 
