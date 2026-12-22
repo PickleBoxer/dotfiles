@@ -269,13 +269,5 @@
   "autoContinueAtUsageLimit": false,
   "inputNeededNotifEnabled": true,
   "agentPushNotifEnabled": false,
-  "skipAutoPermissionPrompt": true,
-  "autoMode": {
-    "soft_deny": [
-      "$defaults",
-      "Bash(*docker-compose*-prod*)",
-      "Bash(*prod_api_test*)",
-      "Bash(*prod-s3-deploy*)"
-    ]
-  }
+  "skipAutoPermissionPrompt": true
 }
