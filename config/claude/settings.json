@@ -223,6 +223,12 @@
         "repo": "anthropics/claude-plugins-community"
       }
     },
+    "laravel": {
+      "source": {
+        "source": "github",
+        "repo": "laravel/claude-code"
+      }
+    },
     "pickleboxer": {
       "source": {
         "source": "github",

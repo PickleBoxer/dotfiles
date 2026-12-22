@@ -43,8 +43,12 @@ Not in dotfiles, so do these by hand:
 2. **gh logins.** `gh auth login` once per account, then `gh auth switch --user maticvertacnik` so work is active.
 3. **Personal repos.** Clone into `~/dev/code/personal/`: `git clone git@github.com:PickleBoxer/<repo>.git`.
 4. **Chrome theme.** `chrome://extensions` → Developer mode → Load unpacked → `~/.dotfiles/config/chrome-theme`.
-5. **Check.** In a personal repo, `git config user.email` shows the personal email and `gh api user -q .login` shows `PickleBoxer`. Elsewhere you get the work ones.
-6. Optional: `mackup restore` for app settings (TablePlus, Stats). `bin/update` backs them up to iCloud; the list is in `macos/.mackup.cfg`.
+5. **Local-only work folders.** The workspace root in `~/dev/code` has no git remote on purpose, so copy the whole folder from the old Mac. That also brings its `AGENTS.md`, skills and `.scratch/`.
+6. **Claude Code.** Run `claude` and log in. Plugins from `settings.json` download in the background; then check the Errors tab in `/plugin` and install any that are missing with `claude plugin install <name>@<marketplace>`.
+7. **Claude Code per project.** Copy the gitignored `.claude/settings.local.json` files you still want. Add project MCP servers again with `claude mcp add`; `claude mcp list` in the project on the old Mac shows them. Don't copy `~/.claude.json`: it also holds machine state.
+8. **Check.** In a personal repo, `git config user.email` shows the personal email and `gh api user -q .login` shows `PickleBoxer`. Elsewhere you get the work ones.
+9. Optional: `mackup restore` for app settings (TablePlus, Stats). `bin/update` backs them up to iCloud; the list is in `macos/.mackup.cfg`.
+10. Optional: copy `~/.claude/projects` to keep old Claude Code chats.
 
 ## Git accounts
 
