@@ -102,20 +102,6 @@ function scheduler() {
    done
 }
 
-# Load the rest of the workwize workspace: both repos' skills and CLAUDE.md from the root, the
-# root's skills from inside a repo. Subcommands (claude mcp ...) don't accept --add-dir.
-function claude() {
-  if [[ $# -gt 0 && $1 != -* ]]; then
-    command claude "$@"
-  elif [[ $PWD == ~/dev/code/workwize ]]; then
-    CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD=1 command claude "$@" --add-dir wize-back wize-front
-  elif [[ $PWD/ == ~/dev/code/workwize/wize-(back|front)/* ]]; then
-    command claude "$@" --add-dir ~/dev/code/workwize
-  else
-    command claude "$@"
-  fi
-}
-
 function claude-yolo() {
   claude --dangerously-skip-permissions "$@"
 }
