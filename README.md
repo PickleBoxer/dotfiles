@@ -227,6 +227,15 @@ config/claude/
 > [!TIP]
 > The **name and description** decide whether a skill ever triggers, so write them around the phrases you'd type. Keep the body short and push detail into `references/`, which loads only on demand.
 
+### When a new model arrives
+
+Instructions written for an older model can hold a newer one back, so review them at every release:
+
+1. Update Claude Code, switch to the new model and run `/doctor prompt-audit`.
+2. Paste this with a link to the model's release guide:
+
+   > Read this guide thoroughly, review my existing CLAUDE.md and skills, identify outdated or redundant instructions, and optimize them for the new model while preserving my personal preferences and project-specific requirements. Show me what you'd change and why before applying anything.
+
 ### Agents
 
 ```mermaid
