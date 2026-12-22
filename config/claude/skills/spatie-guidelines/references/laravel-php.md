@@ -89,47 +89,26 @@ class Url
 }
 ```
 
-Always use fully qualified class names in docblocks.
+Always import class names and use the short name in docblocks.
 
 ```php
 // Good
+
+use Spatie\Url\Url;
+
+/**
+ * @param string $url
+ *
+ * @return Url
+ */
+
+// Bad
 
 /**
  * @param string $url
  *
  * @return \Spatie\Url\Url
  */
-
-// Bad
-
-/**
- * @param string $foo
- *
- * @return Url
- */
-```
-
-Docblocks for class variables are required, as there's currently no other way to typehint these.
-
-```php
-// Good
-
-class Foo
-{
-    /** @var \Spatie\Url\Url */
-    private $url;
-
-    /** @var string */
-    private $name;
-}
-
-// Bad
-
-class Foo
-{
-    private $url;
-    private $name;
-}
 ```
 
 When possible, docblocks should be written on one line.
@@ -152,11 +131,11 @@ If a variable has multiple types, the most common occurring type should be first
 ```php
 // Good
 
-/** @var \Spatie\Goo\Bar|null */
+/** @var Bar|null */
 
 // Bad
 
-/** @var null|\Spatie\Goo\Bar */
+/** @var null|Bar */
 ```
 
 ## Strings
@@ -441,7 +420,7 @@ https://spatie.be/jobs/front-end-developer
 Route names must use camelCase.
 
 ```php
-Route::get('open-source', 'OpenSourceController@index')->name('openSource');
+Route::get('open-source', [OpenSourceController::class, 'index'])->name('openSource');
 ```
 
 ```html
@@ -454,30 +433,30 @@ All routes have an http verb, that's why we like to put the verb first when defi
 
 ```php
 // good: all http verbs come first
-Route::get('/', 'HomeController@index')->name('home');
-Route::get('open-source', 'OpenSourceController@index')->name('openSource');
+Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('open-source', [OpenSourceController::class, 'index'])->name('openSource');
 
 // bad: http verbs not easily scannable
-Route::name('home')->get('/', 'HomeController@index');
-Route::name('openSource')->get('OpenSourceController@index');
+Route::name('home')->get('/', [HomeController::class, 'index']);
+Route::name('openSource')->get('open-source', [OpenSourceController::class, 'index']);
 ```
 
 Route parameters should use camelCase.
 
 ```php
-Route::get('news/{newsItem}', 'NewsItemsController@index');
+Route::get('news/{newsItem}', [NewsItemsController::class, 'index']);
 ```
 
 A route url should not start with `/` unless the url would be an empty string.
 
 ```php
 // good
-Route::get('/', 'HomeController@index');
-Route::get('open-source', 'OpenSourceController@index');
+Route::get('/', [HomeController::class, 'index']);
+Route::get('open-source', [OpenSourceController::class, 'index']);
 
 //bad
-Route::get('', 'HomeController@index');
-Route::get('/open-source', 'OpenSourceController@index');
+Route::get('', [HomeController::class, 'index']);
+Route::get('/open-source', [OpenSourceController::class, 'index']);
 ```
 
 ## Controllers

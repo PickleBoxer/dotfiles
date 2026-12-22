@@ -127,9 +127,9 @@ if (! $user->isActive()) {
 $name = $isFoo ? 'foo' : 'bar';
 
 // Multi-line ternary
-$result = $object instanceof Model ?
-    $object->name :
-    'A default value';
+$result = $object instanceof Model
+    ? $object->name
+    : 'A default value';
 
 // Ternary instead of else
 $condition
@@ -307,4 +307,3 @@ Load these as needed:
 - **Git workflow**: `references/version-control.md`. Branch naming, PR workflow, commit conventions.
 - **Laravel and PHP style, in depth**: `references/laravel-php.md`.
 - **JavaScript style**: `references/javascript.md`.
-- **New project setup**: `references/new-project-setup.md`.

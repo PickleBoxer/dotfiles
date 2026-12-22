@@ -55,15 +55,7 @@ Ideally, rebase your branch regularly to reduce the chance of merge conflicts.
 
 ## Commits
 
-There's not strict ruling on commits in projects in initial development, however, descriptive commit messages are recommended. After a project has gone live, descriptive commit messages are required. Always use present tense in commit messages.
-
-- Non-descriptive: `wip`, `commit`, `a lot`, `solid`
-- Descriptive: `Update deps`, `Fix vat calculation in delivery costs`
-
-Ideally, prefer granular commits.
-
-- Acceptable: `Cart fixes`
-- Better: `Fix add to cart button`, `Fix cart count on home`
+Follow the user's Conventional Commits rule. Prefer granular commits.
 
 ## Git Tips
 
