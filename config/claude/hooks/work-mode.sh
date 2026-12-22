@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # UserPromptSubmit and SessionStart hook: load the work mode rules that match the permission mode.
-# Auto = full auto. Every other mode (Manual, Accept edits, ...) = chunk mode.
+# Auto = full auto. Every other mode (Manual, Accept edits, ...) = review mode.
 # Prints the rules on the first prompt, after a mode switch and after compaction.
 
 dir="$(cd "$(dirname "$0")/.." && pwd)"
@@ -27,7 +27,7 @@ if [ "$(field hook_event_name)" = "SessionStart" ]; then
     exit 0
 fi
 
-mode="chunks"
+mode="review"
 [ "$(field permission_mode)" = "auto" ] && mode="full-auto"
 
 if [ "$(cat "$state" 2>/dev/null)" != "$mode" ]; then

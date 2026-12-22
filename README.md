@@ -198,7 +198,7 @@ config/claude/
 ├── AGENTS.md       instructions, read natively by both harnesses
 ├── settings.json   Claude Code settings, permissions, hooks
 ├── rules/          always-loaded rules (working style, commit conventions)
-├── chunks.md       chunk mode rules (Manual, Accept edits)
+├── review.md       review mode rules (Manual, Accept edits)
 ├── full-auto.md    full auto rules (Auto)
 ├── agents/         custom subagents
 ├── hooks/          hook scripts, called by path from settings.json
@@ -231,15 +231,17 @@ config/claude/
 
 ### Work modes
 
-Claude's permission mode picks the workflow. Switch with <kbd>Shift</kbd>+<kbd>Tab</kbd>, also mid-session:
+Claude works in vertical slices in every mode, and each slice is one commit. The permission mode sets what happens when a slice is done. Switch with <kbd>Shift</kbd>+<kbd>Tab</kbd>, also mid-session:
 
-| Permission mode | Workflow | Edits | Commits |
+| Permission mode | After each slice | Edits | Commits |
 | --- | --- | --- | --- |
-| **Manual** | Chunk: one small step, then stops and waits | Asks for each | You commit; Claude gives the message |
-| **Accept edits** (default) | Chunk | No prompts | You commit; Claude gives the message |
-| **Auto** | Full auto: the whole task without stopping | No prompts, risky actions are checked | Claude commits each step, on a branch |
+| **Manual** | Review: stops and waits | Asks for each | You commit; Claude gives the message |
+| **Accept edits** (default) | Review: stops and waits | No prompts | You commit; Claude gives the message |
+| **Auto** | Full auto: starts the next one | No prompts, risky actions are checked | Claude commits, on a branch |
 
-Start in full auto with `claude --permission-mode auto`. `hooks/work-mode.sh` loads `chunks.md` or `full-auto.md`, and `hooks/commit-guard.sh` asks before `git commit` outside Auto. Push, merge, rebase, cherry-pick and amend ask in every mode.
+Start in full auto with `claude --permission-mode auto`. `hooks/work-mode.sh` loads `review.md` or `full-auto.md`, and `hooks/commit-guard.sh` asks before `git commit` outside Auto. Push, merge, rebase, cherry-pick and amend ask in every mode.
+
+Each slice runs only its own tests. After the last one, a final check covers everything affected, not the full suite.
 
 Full auto works best with a goal, a way to check the result ("done when ..."), what must not change and, if you like, a time target.
 

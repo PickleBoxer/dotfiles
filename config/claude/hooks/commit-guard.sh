@@ -26,5 +26,5 @@ ask() {
 [[ "$command" =~ $start(${git}commit[[:space:]].*--amend|gcad)$end ]] &&
     ask "Amending a commit needs your approval."
 [ "$mode" != "auto" ] && [[ "$command" =~ $start(${git}commit|gcm|gcam)$end ]] &&
-    ask "Chunk mode: commits need your approval."
+    ask "Review mode: commits need your approval."
 exit 0

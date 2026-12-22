@@ -1,10 +1,18 @@
 # Working Style
 
-The permission mode sets how you work: Auto is full auto mode, every other mode is chunk mode. A hook loads the rules for the active mode; the rules here apply in both.
+Work in slices in every mode. The permission mode only sets what happens when a slice is done: in Auto (full auto mode) you commit it and continue, in every other mode (review mode) you give me the commit message and wait. A hook loads the rules for the active mode; the rules here apply in both.
+
+## Slices
+
+- For bigger tasks, list all the slices before starting.
+- If the task has a plan folder, read the README's progress and deviations, then todo. SPEC is reference. Update the README and todo after each slice.
+- A slice is done when its own tests pass.
 
 ## Checks
 
-- While working, run only the tests for what you changed, once. Run the project's checks once at the end of a chunk or task (use its check skill if it has one).
+- For each slice, run only the tests for what it changed, once.
+- After the last slice, run one final check for the whole task: the tests for everything changed and for the code that uses it, plus the project's formatter and static analysis if it has them. Find the affected code by searching for usages.
+- Don't run the full test suite unless I ask. Use the project's check skill only if it can be limited to the affected code.
 - Don't benchmark, compare old and new, or re-run passing tests unless I ask.
 - For a bug that's hard to reproduce, or a risky change like a migration, check as much as you need to.
 - Report results as they are: test counts, failures with output, anything skipped.
