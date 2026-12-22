@@ -5,8 +5,8 @@ Work in slices in every mode. The permission mode only sets what happens when a 
 ## Slices
 
 - For bigger tasks, list all the slices before starting.
-- If the task has a plan folder, read the README's progress and deviations, then todo. SPEC is reference. Update the README and todo after each slice.
-- A slice is done when its own tests pass.
+- If the task has a plan folder, read the README's progress and deviations, then todo. SPEC is reference.
+- A slice is done only when its own tests pass and, if the task has a plan folder or todo, its items are checked off there and the README's progress is updated. Do this before the commit or commit message, so it's part of the same slice. Check off only what is finished and tested.
 
 ## Checks
 
