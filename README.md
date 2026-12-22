@@ -198,8 +198,8 @@ config/claude/
 ├── AGENTS.md       instructions, read natively by both harnesses
 ├── settings.json   Claude Code settings, permissions, hooks
 ├── rules/          always-loaded rules (working style, commit conventions)
-├── review.md       review mode rules (Manual, Accept edits)
-├── full-auto.md    full auto rules (Auto)
+├── review.md       rules while review is on (default)
+├── full-auto.md    rules while review is off
 ├── agents/         custom subagents
 ├── hooks/          hook scripts, called by path from settings.json
 └── skills/         6 skills
@@ -231,15 +231,16 @@ config/claude/
 
 ### Work modes
 
-Claude works in vertical slices in every mode, and each slice is one commit. The permission mode sets what happens when a slice is done. Switch with <kbd>Shift</kbd>+<kbd>Tab</kbd>, also mid-session:
+Claude works in vertical slices, and each slice is one commit. The review switch sets what happens when a slice is done. Start a prompt with the switch, alone or followed by a task:
 
-| Permission mode | After each slice | Edits | Commits |
-| --- | --- | --- | --- |
-| **Manual** | Review: stops and waits | Asks for each | You commit; Claude gives the message |
-| **Accept edits** (default) | Review: stops and waits | No prompts | You commit; Claude gives the message |
-| **Auto** | Full auto: starts the next one | No prompts, risky actions are checked | Claude commits, on a branch |
+| Switch | After each slice | Commits |
+| --- | --- | --- |
+| `review:on` (default) | Stops and waits for "next" | You commit; Claude gives the message |
+| `review:off` | Starts the next one | Claude commits, on a branch |
 
-Start in full auto with `claude --permission-mode auto`. `hooks/work-mode.sh` loads `review.md` or `full-auto.md`, and `hooks/commit-guard.sh` asks before `git commit` outside Auto. Push, merge, rebase, cherry-pick and amend ask in every mode.
+The switch lasts for the session. New, resumed and cleared sessions start with review on. The permission mode is separate and defaults to Auto: no prompts, risky actions are checked.
+
+`hooks/work-mode.sh` loads `review.md` or `full-auto.md`, and `hooks/commit-guard.sh` asks before `git commit` while review is on. Push, merge, rebase, cherry-pick and amend always ask.
 
 Each slice runs only its own tests. After the last one, a final check covers everything affected, not the full suite.
 

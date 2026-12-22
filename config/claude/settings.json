@@ -99,7 +99,7 @@
       "mcp__linear__create_attachment",
       "mcp__linear__create_issue_label"
     ],
-    "defaultMode": "acceptEdits"
+    "defaultMode": "auto"
   },
   "hooks": {
     "PreToolUse": [

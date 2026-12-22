@@ -1,6 +1,6 @@
 # Working Style
 
-Work in slices in every mode. The permission mode only sets what happens when a slice is done: in Auto (full auto mode) you commit it and continue, in every other mode (review mode) you give me the commit message and wait. A hook loads the rules for the active mode; the rules here apply in both.
+Always work in slices. The review switch only sets what happens when a slice is done: with review on (review mode, the default) you give me the commit message and wait, with review off (full auto mode) you commit it and continue. The permission mode doesn't change this. I switch by starting a prompt with `review:on` or `review:off`; a hook then loads the matching rules. The rules here apply in both.
 
 ## Slices
 

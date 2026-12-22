@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
-# UserPromptSubmit and SessionStart hook: load the work mode rules that match the permission mode.
-# Auto = full auto. Every other mode (Manual, Accept edits, ...) = review mode.
-# Prints the rules on the first prompt, after a mode switch and after compaction.
+# UserPromptSubmit and SessionStart hook: load the work mode rules for this session.
+# Review is on by default. A prompt that starts with `review:off` or `review:on` switches it.
+# on = review.md, off = full-auto.md. The permission mode doesn't matter.
+# Prints the rules on the first prompt, after a switch and after compaction.
+# commit-guard.sh reads the same state file.
 
 dir="$(cd "$(dirname "$0")/.." && pwd)"
 input="$(cat)"
@@ -18,19 +20,28 @@ show() {
     cat "$dir/$1.md"
 }
 
+saved="$(cat "$state" 2>/dev/null)"
+
 if [ "$(field hook_event_name)" = "SessionStart" ]; then
-    if [ "$(field source)" = "compact" ] && [ -s "$state" ]; then
-        show "$(cat "$state")"
+    if [ "$(field source)" = "compact" ] && [ -n "$saved" ]; then
+        show "$saved"
     else
-        rm -f "$state"   # the next prompt loads the rules
+        rm -f "$state"   # new, resumed and cleared sessions start with review on
     fi
     exit 0
 fi
 
 mode="review"
-[ "$(field permission_mode)" = "auto" ] && mode="full-auto"
+[ "$saved" = "full-auto" ] && mode="full-auto"
 
-if [ "$(cat "$state" 2>/dev/null)" != "$mode" ]; then
+prompt="$(field prompt)"
+switch='^[[:space:]]*review:(on|off)([[:space:]]|$)'
+if [[ "$prompt" =~ $switch ]]; then
+    mode="review"
+    [ "${BASH_REMATCH[1]}" = "off" ] && mode="full-auto"
+fi
+
+if [ "$saved" != "$mode" ]; then
     echo "$mode" > "$state"
     show "$mode"
 fi
