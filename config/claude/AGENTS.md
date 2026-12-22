@@ -20,6 +20,8 @@ Don't overuse emoji.
 
 ## Code
 
+Work in vertical slices: each step delivers one small behavior end to end with its test, not one layer at a time.
+
 For Laravel and PHP work, always use the spatie-guidelines skill.
 
 ## GitHub
