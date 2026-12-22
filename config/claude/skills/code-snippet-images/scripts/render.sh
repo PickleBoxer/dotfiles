@@ -14,14 +14,13 @@ SCALE="${5:-2}"
 # Resolve absolute path for file:// URL
 INPUT_ABS="$(cd "$(dirname "$INPUT")" && pwd)/$(basename "$INPUT")"
 
-google-chrome \
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
   --headless \
   --no-sandbox \
   --disable-gpu \
   --force-device-scale-factor="$SCALE" \
   --window-size="${WIDTH},${HEIGHT}" \
   --screenshot="$OUTPUT" \
-  "file://${INPUT_ABS}" \
-  2>/dev/null
+  "file://${INPUT_ABS}"
 
-echo "Rendered: $OUTPUT ($(identify -format '%wx%h' "$OUTPUT" 2>/dev/null || file "$OUTPUT" | grep -oP '\d+ x \d+'))"
+echo "Rendered: $OUTPUT ($(identify -format '%wx%h' "$OUTPUT" 2>/dev/null || file "$OUTPUT" | grep -oE '[0-9]+ x [0-9]+'))"

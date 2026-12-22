@@ -29,7 +29,7 @@ Any interaction with an outside service that is not the subject of the test shou
 - `Notification::fake()`, `Mail::fake()`, `Bus::fake()`, `Event::fake()`, `Queue::fake()`.
 - **HTTP endpoints that dispatch jobs:** fake the queue unless the test is asserting job behavior. Otherwise the jobs execute inline and pull in everything they touch.
 - **Event listeners:** if unrelated listeners are firing and doing work, `Event::fake()` them. Use Laravel's event system to discover what is being triggered during a slow test.
-- **`Http::preventingStrayRequests()`** in your test suite. A single slow stray request can punish every test. Note this only catches requests made through Laravel's HTTP client. Audit direct Guzzle / cURL usage separately.
+- **`Http::preventStrayRequests()`** in your test suite. A single slow stray request can punish every test. Note this only catches requests made through Laravel's HTTP client. Audit direct Guzzle / cURL usage separately.
 - **`Sleep::fake(syncWithCarbon: true)`** so retries and backoffs do not actually sleep. Requires your code to use the `Sleep` helper rather than PHP's `sleep()`.
 - **`Exceptions::fake()`** to make sure you are not reporting to Flare/Sentry/Bugsnag from within tests.
 
@@ -55,7 +55,7 @@ Any interaction with an outside service that is not the subject of the test shou
 | Config / routes | `WithCachedConfig`, `WithCachedRoutes` |
 | Assets | `withoutVite()` / `withoutMix()` |
 | External services | `Notification::fake()`, `Mail::fake()`, `Bus::fake()`, `Event::fake()`, `Queue::fake()` |
-| HTTP | `Http::preventingStrayRequests()` |
+| HTTP | `Http::preventStrayRequests()` |
 | Sleep | `Sleep::fake(syncWithCarbon: true)` |
 | Exceptions | `Exceptions::fake()` |
 | DB | `LazilyRefreshDatabase` |
