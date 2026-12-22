@@ -239,7 +239,7 @@ Claude's permission mode picks the workflow. Switch with <kbd>Shift</kbd>+<kbd>T
 | **Accept edits** (default) | Chunk | No prompts | You commit; Claude gives the message |
 | **Auto** | Full auto: the whole task without stopping | No prompts, risky actions are checked | Claude commits each step, on a branch |
 
-Start in full auto with `claude --permission-mode auto`. `hooks/work-mode.sh` loads `chunks.md` or `full-auto.md`, and `hooks/commit-guard.sh` asks before `git commit` outside Auto. Push, merge and rebase ask in every mode.
+Start in full auto with `claude --permission-mode auto`. `hooks/work-mode.sh` loads `chunks.md` or `full-auto.md`, and `hooks/commit-guard.sh` asks before `git commit` outside Auto. Push, merge, rebase, cherry-pick and amend ask in every mode.
 
 Full auto works best with a goal, a way to check the result ("done when ..."), what must not change and, if you like, a time target.
 
