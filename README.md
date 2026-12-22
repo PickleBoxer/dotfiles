@@ -198,6 +198,8 @@ config/claude/
 ├── AGENTS.md       instructions, read natively by both harnesses
 ├── settings.json   Claude Code settings, permissions, hooks
 ├── rules/          always-loaded rules (working style, commit conventions)
+├── chunks.md       chunk mode rules (Manual, Accept edits)
+├── full-auto.md    full auto rules (Auto)
 ├── agents/         custom subagents
 ├── hooks/          hook scripts, called by path from settings.json
 └── skills/         6 skills
@@ -226,6 +228,20 @@ config/claude/
 
 > [!TIP]
 > The **name and description** decide whether a skill ever triggers, so write them around the phrases you'd type. Keep the body short and push detail into `references/`, which loads only on demand.
+
+### Work modes
+
+Claude's permission mode picks the workflow. Switch with <kbd>Shift</kbd>+<kbd>Tab</kbd>, also mid-session:
+
+| Permission mode | Workflow | Edits | Commits |
+| --- | --- | --- | --- |
+| **Manual** | Chunk: one small step, then stops and waits | Asks for each | You commit; Claude gives the message |
+| **Accept edits** (default) | Chunk | No prompts | You commit; Claude gives the message |
+| **Auto** | Full auto: the whole task without stopping | No prompts, risky actions are checked | Claude commits each step, on a branch |
+
+Start in full auto with `claude --permission-mode auto`. `hooks/work-mode.sh` loads `chunks.md` or `full-auto.md`, and `hooks/commit-guard.sh` asks before `git commit` outside Auto. Push, merge and rebase ask in every mode.
+
+Full auto works best with a goal, a way to check the result ("done when ..."), what must not change and, if you like, a time target.
 
 ### When a new model arrives
 
@@ -267,7 +283,7 @@ Inside Herdr, a `SessionStart` hook (`hooks/herdr-context.sh`) tells Claude its 
 
 | Key                                                         | Purpose                                                                                                               |
 | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| `permissions`                                               | `allow` / `deny` / `ask` lists, `defaultMode: auto`. Denies e.g. `git commit`, asks before reading `~/.ssh` or `.env` |
+| `permissions`                                               | `allow` / `deny` / `ask` lists, `defaultMode: acceptEdits`. Asks before e.g. `git push` or reading `~/.ssh` or `.env` |
 | `enabledPlugins`                                            | Toggle whole plugins (`php-lsp`, `typescript-lsp`, `pickle`, ...)                                                     |
 | `skillOverrides`                                            | Per loose skill: `on` · `name-only` · `user-invocable-only` · `off`                                                   |
 | `autoMode`                                                  | Machine-specific context for auto mode. Don't copy between repos                                                      |

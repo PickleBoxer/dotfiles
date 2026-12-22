@@ -83,8 +83,6 @@
       "Read(~/.codex/config.toml)",
       "Read(**/.env)",
       "Read(**/.env.*)",
-      "Bash(git commit)",
-      "Bash(git commit *)",
       "Bash(git push)",
       "Bash(git push *)",
       "Bash(git merge)",
@@ -101,10 +99,39 @@
       "mcp__linear__create_attachment",
       "mcp__linear__create_issue_label"
     ],
-    "defaultMode": "auto"
+    "defaultMode": "acceptEdits"
   },
   "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/.dotfiles/config/claude/hooks/commit-guard.sh"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/.dotfiles/config/claude/hooks/work-mode.sh"
+          }
+        ]
+      }
+    ],
     "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/.dotfiles/config/claude/hooks/work-mode.sh"
+          }
+        ]
+      },
       {
         "hooks": [
           {
