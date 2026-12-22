@@ -197,7 +197,7 @@ One source in `config/claude/`, read by both Claude Code and Codex. Nothing is d
 config/claude/
 ├── AGENTS.md       instructions, read natively by both harnesses
 ├── settings.json   Claude Code settings, permissions, hooks
-├── rules/          always-loaded rules (commit conventions)
+├── rules/          always-loaded rules (working style, commit conventions)
 ├── agents/         custom subagents
 ├── hooks/          hook scripts, called by path from settings.json
 └── skills/         6 skills
@@ -246,7 +246,6 @@ flowchart TD
 ```
 
 - `researcher` handles docs, changelogs, and web lookups
-- `laravel-feature-builder` implements full Laravel features
 - Pass `model: "opus"` per call when a search needs judgment
 - PHP simplification comes from `laravel-simplifier` (`laravel@laravel` plugin), not a local agent
 
