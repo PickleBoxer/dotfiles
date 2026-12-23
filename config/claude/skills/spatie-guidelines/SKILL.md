@@ -1,6 +1,6 @@
 ---
 name: spatie-guidelines
-description: Spatie's PHP, Laravel, JavaScript and Vue coding guidelines and conventions. Use when writing or reviewing PHP, Laravel, JavaScript, or Vue code for Spatie projects or packages. Covers code style, type declarations, docblocks, control flow, naming, routing, controllers, Blade, validation, comments, testing (Pest), package structure, service providers, and Git workflow. Triggers include "follow Spatie guidelines", "Spatie style", "Spatie package", or any code review for Spatie packages and projects.
+description: Spatie's PHP, Laravel, JavaScript and Vue coding guidelines and conventions. Use when writing or reviewing any PHP or Laravel code, and JavaScript or Vue code in Laravel projects. Covers code style, type declarations, docblocks, control flow, naming, routing, controllers, Blade, validation, comments, testing (Pest), package structure, service providers, and Git workflow. Triggers include "follow Spatie guidelines", "Spatie style", "Spatie package", or any code review for Spatie packages and projects.
 license: MIT
 metadata:
    author: Spatie
@@ -9,7 +9,7 @@ metadata:
 
 # Spatie Guidelines
 
-Apply these guidelines when writing code for Spatie projects or contributing to Spatie packages.
+Apply these guidelines to all PHP and Laravel work. A project's own conventions win where they differ.
 
 **Core principle:** write things the way Laravel intended. If Laravel has a documented way to do something, use it. Deviate only with a clear justification.
 
