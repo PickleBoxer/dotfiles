@@ -1,4 +1,4 @@
-// node --test config/herdr/mods/pickle-tasks/tasks.test.mjs
+// node --test config/herdr/mods/agent-tasks/tasks.test.mjs
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
@@ -99,7 +99,7 @@ test("the plan's decisions, open questions and risks", () => {
 });
 
 test("reads every checkout: this one first, the branch's task first", (t) => {
-  const base = mkdtempSync(join(tmpdir(), "pickle tasks "));
+  const base = mkdtempSync(join(tmpdir(), "agent tasks "));
   t.after(() => rmSync(base, { recursive: true, force: true }));
   const main = join(base, "main"), tree = join(base, "tree");
   const git = (...args) => execFileSync("git", ["-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false", ...args], { cwd: main, stdio: "pipe" });

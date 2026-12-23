@@ -8,8 +8,8 @@ Notes for agents working in this folder. The source of truth is my dotfiles repo
 | `settings.json`                        | `config/herdr/settings.json`           |
 | `themes/dark-2026.json`                | `config/herdr/themes/dark-2026.json`   |
 | `AGENTS.local.md` (this file)          | `config/herdr/AGENTS.local.md`         |
-| `layouts/pickle.json`                  | `config/herdr/layouts/pickle.json`     |
-| `mods/pickle-tasks`, `mods/pickle-tabs` | `config/herdr/mods/`                  |
+| `layouts/tasks.json`                   | `config/herdr/layouts/tasks.json`      |
+| `mods/agent-tasks`, `mods/agent-tabs`  | `config/herdr/mods/`                   |
 | `~/.config/herdr-core/config.toml`     | `config/herdr/core.toml`               |
 
 ## Rules

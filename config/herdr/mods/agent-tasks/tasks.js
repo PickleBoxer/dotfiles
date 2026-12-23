@@ -1,5 +1,5 @@
-// Reads pickle's task folders for the Tasks panel. Agents write them (pickle's references/task-folder.md);
-// this only reads. They live in <repo>/.agents/tasks/<slug>/, in every worktree, kept out of git:
+// Reads agents' task folders for the Tasks panel. Agents write them (pickle's references/task-folder.md
+// defines the format); this only reads. They live in <repo>/.agents/tasks/<slug>/, in every worktree, kept out of git:
 //   todo.md    title, "Status:", "Source:", the steps (checkboxes or "## Task N" blocks), and "## Notes":
 //              "Decision:", "Assumption:" and "Not done:" lines
 //   plan.md    optional: Overview (the goal), Architecture Decisions, Open Questions, Risks

@@ -307,7 +307,7 @@
           },
           "window_drag": true,
           "content": {
-            "mod": "pickle-tabs"
+            "mod": "agent-tabs"
           }
         },
         {
@@ -407,7 +407,7 @@
                           "id": "tasks",
                           "type": "block",
                           "content": {
-                            "mod": "pickle-tasks"
+                            "mod": "agent-tasks"
                           }
                         }
                       ]

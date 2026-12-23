@@ -1,4 +1,4 @@
-// The Tasks panel: pickle's tasks (.agents/tasks/) in the shown repo, from all its worktrees.
+// The Tasks panel: the agents' tasks (.agents/tasks/) in the shown repo, from all its worktrees.
 // Look based on cc-tasks from https://github.com/digitaltracer/herdr-plugins (MIT).
 
 import { View, div } from "gpui-kit";
@@ -122,8 +122,8 @@ export default class Tasks extends View {
       ...notes("NOT DONE OR OPEN", ["undone", "question", "risk"]),
     ];
 
-    const empty = this.note ?? (rest ? "No task in progress" : "No pickle tasks in this repo");
-    return v_flex().id("pickle-tasks").size_full().min_h(0).overflow_hidden().text_color(t.foreground).text_size(12.5)
+    const empty = this.note ?? (rest ? "No task in progress" : "No tasks in this repo");
+    return v_flex().id("agent-tasks").size_full().min_h(0).overflow_hidden().text_color(t.foreground).text_size(12.5)
       .child(h_flex().h(32).flex_none().px(14).gap(8).items_center()
         .child(div().font_medium().child("Tasks"))
         .child(div().flex_1())
