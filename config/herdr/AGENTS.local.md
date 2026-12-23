@@ -45,5 +45,6 @@ their own public repo, `~/dev/code/personal/herdr-mods` (PickleBoxer/herdr-mods)
 - Terminals run `zsh -l` (`core.toml`), which loads `~/.zshrc`: Starship, zoxide,
   fnm, fzf and direnv.
 - direnv sets `GH_TOKEN` per folder (work account under `~/dev/code`, personal
-  under `~/dev/code/personal`). Mods don't get it: they use the active `gh`
-  account, which must stay `maticvertacnik`.
+  under `~/dev/code/personal`). Mods don't get it from the shell: run `gh`
+  through `direnv exec .`, as `agent-tasks` does. Otherwise they use the active
+  `gh` account, which must stay `maticvertacnik`.

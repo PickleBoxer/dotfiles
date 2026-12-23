@@ -62,7 +62,7 @@ The folder picks the GitHub account, so repos need no setup of their own:
 
 A repo with a PickleBoxer remote gets the personal identity anywhere, `~/.dotfiles` included. Don't set `user.email` in a repo: it overrides the folder.
 
-The `GH_TOKEN` part needs a shell with direnv (Ghostty, Herdr and VS Code terminals). GUI apps and Herdr mods use the active `gh` account, so keep `maticvertacnik` active. A repo with its own `.envrc` needs `source_up` at the top to keep the folder account. Git identity, signing and SSH come from git config and work in every app.
+The `GH_TOKEN` part needs direnv. Ghostty, Herdr and VS Code terminals load it in the shell, Claude Code through a `SessionStart` hook (`config/claude/hooks/direnv-env.sh`), and the Tasks panel in Herdr runs `gh` through it. Other agents that Herdr starts directly, other mods and GUI apps use the active `gh` account, so keep `maticvertacnik` active. A repo with its own `.envrc` needs `source_up` at the top to keep the folder account. Git identity, signing and SSH come from git config and work in every app.
 
 ---
 

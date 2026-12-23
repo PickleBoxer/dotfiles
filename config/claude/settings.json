@@ -168,6 +168,14 @@
             "command": "$HOME/.dotfiles/config/claude/hooks/herdr-context.sh"
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/.dotfiles/config/claude/hooks/direnv-env.sh"
+          }
+        ]
       }
     ]
   },
