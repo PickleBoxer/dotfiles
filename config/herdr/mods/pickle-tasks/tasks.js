@@ -1,5 +1,14 @@
-// Reads pickle's task folders, .agents/tasks/<slug>/{todo,plan}.md, from every checkout of a repo.
-// No Herdr imports, so `node --test` can run it.
+// Reads pickle's task folders for the Tasks panel. Agents write them (pickle's references/task-folder.md);
+// this only reads. They live in <repo>/.agents/tasks/<slug>/, in every worktree, kept out of git:
+//   todo.md    title, "Status:", "Source:", the steps (checkboxes or "## Task N" blocks), and "## Notes":
+//              "Decision:", "Assumption:" and "Not done:" lines
+//   plan.md    optional: Overview (the goal), Architecture Decisions, Open Questions, Risks
+//
+//   SCRIPT         shell script that prints the files of every worktree, run by main.js every 5 s while shown
+//   parseOutput    its output as tasks: this checkout's first, the branch's own task before the others
+//   parseTodo, parsePlan    one file each
+//
+// No Herdr imports, so `node --test tasks.test.mjs` can run it.
 
 // Records start with \x1e and a letter: C current checkout, W checkout, B its branch, T todo.md, P plan.md.
 export const SCRIPT = String.raw`
