@@ -130,14 +130,16 @@ step "Installing packages from Brewfile"
 brew bundle --file=~/.dotfiles/config/Brewfile || warn "Some packages failed (likely already installed)"
 success "Brewfile processed"
 
-# gh accounts by folder (direnv): work under ~/dev/code, PickleBoxer in ~/dev/code/personal.
+# gh accounts by folder (direnv): work under ~/dev/code, PickleBoxer in ~/dev/code/personal and ~/.dotfiles.
 # Git identity switches separately, in ~/.gitconfig.
 step "Configuring gh accounts by folder"
 mkdir -p ~/dev/code/personal
 ln -sf ~/.dotfiles/config/direnv/work.envrc ~/dev/code/.envrc
 ln -sf ~/.dotfiles/config/direnv/personal.envrc ~/dev/code/personal/.envrc
+ln -sf ~/.dotfiles/config/direnv/personal.envrc ~/.dotfiles/.envrc
 direnv allow ~/dev/code || warn "direnv allow failed for ~/dev/code"
 direnv allow ~/dev/code/personal || warn "direnv allow failed for ~/dev/code/personal"
+direnv allow ~/.dotfiles || warn "direnv allow failed for ~/.dotfiles"
 success "gh accounts configured"
 
 # The Brewfile links no PHP version, so choose one unless PHP Monitor already did
