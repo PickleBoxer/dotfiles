@@ -5,8 +5,8 @@ Always work in slices. The review switch only sets what happens when a slice is 
 ## Slices
 
 - For bigger tasks, list all the slices before starting.
-- If the task has a plan folder, read the README's progress and deviations, then todo. SPEC is reference.
-- A slice is done only when its own tests pass and, if the task has a plan folder or todo, its items are checked off there and the README's progress is updated. Do this before the commit or commit message, so it's part of the same slice. Check off only what is finished and tested.
+- Slices are the steps in the task folder's `todo.md`. When continuing work, read its steps and notes first, then `plan.md`. The spec is reference.
+- A slice is done only when its own tests pass and, if the task has a task folder, its step is ticked in `todo.md`. Do this before the commit or commit message, so it's part of the same slice. Check off only what is finished and tested.
 
 ## Checks
 
@@ -22,4 +22,4 @@ Always work in slices. The review switch only sets what happens when a slice is 
 - Push, merge, rebase, cherry-pick or amend only when I explicitly say so in this session.
 - Before any write to an external service (Linear, New Relic, ...), list the exact change and ask.
 - Ask, with a recommendation, when a choice touches shared code or infra, or changes the plan. Otherwise pick the conventional option and say which.
-- Record agreed deviations from the spec in the plan README, with date and reason.
+- Record agreed deviations from the spec as a `Decision:` note in `todo.md`, with date and reason.
