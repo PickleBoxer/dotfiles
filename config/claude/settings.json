@@ -126,7 +126,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "$HOME/.dotfiles/config/claude/hooks/herdr-task.sh"
+            "command": "$HOME/dev/code/personal/herdr-mods/agent-tasks/hooks/herdr-task.sh"
           }
         ]
       }
