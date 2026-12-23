@@ -104,7 +104,12 @@ export default class Tasks extends View {
 
     const detail = () => [
       v_flex().gap(3)
-        .child(div().text_size(15).font_semibold().child(task.title))
+        .child(h_flex().gap(8).items_start()
+          .child(div().flex_1().min_w(0).text_size(15).font_semibold().child(task.title))
+          // Opens an app on this Mac, so only for tasks on this computer.
+          .when(!location().on, (el) => el.child(div().id("open-todo").flex_none().px(8).py(3).rounded(5).cursor_pointer().text_size(11)
+            .border_1().border_color(t.border).bg(t.raised).hover((s) => s.bg(t.hover))
+            .on_click(() => exec("open", ["-a", "Visual Studio Code", `${task.dir}/todo.md`])).child("Open todo.md"))))
         .child(div().text_size(11).text_color(t.dim).child(`${task.slug} · ${where(task)} · ${task.status}`))
         .when(Boolean(task.source), (el) => el.child(div().text_size(11).text_color(t.accent).child(task.source))),
       ...(task.overview ? [v_flex().child(label("GOAL")).child(div().child(task.overview))] : []),
