@@ -22,6 +22,11 @@ Source: ENG-123 (https://linear.app/acme/issue/ENG-123)
 ## Notes
 
 - [ ] Assumption: not a step
+- Decision: round lines,
+  not totals
+  - nested
+- Not done: old exports
+- Plain note
 `);
   assert.equal(todo.title, "Fix rounding");
   assert.equal(todo.status, "in-progress");
@@ -30,6 +35,10 @@ Source: ENG-123 (https://linear.app/acme/issue/ENG-123)
     { text: "Totals round half up", state: "done" },
     { text: "Refunds", state: "now" },
     { text: "Docs", state: "todo" },
+  ]);
+  assert.deepEqual(todo.notes, [
+    { kind: "assumption", text: "not a step" }, { kind: "decision", text: "round lines, not totals" },
+    { kind: "undone", text: "old exports" }, { kind: "note", text: "Plain note" },
   ]);
 });
 
@@ -68,6 +77,25 @@ test("the plan's overview is its first paragraph", () => {
   assert.equal(parsePlan("# Plan\n\n## Overview\n\nExport **orders**\nas CSV.\n\nMore.").overview, "Export orders as CSV.");
   assert.equal(parsePlan("# Plan\n\n## Overview\n## Risks\n- x").overview, null);
   assert.equal(parsePlan("# Plan").overview, null);
+});
+
+test("the plan's decisions, open questions and risks", () => {
+  const { notes } = parsePlan(`## Architecture Decisions
+- **CSV**, not XLSX
+### Detail
+## Risks and Mitigations
+| Risk | Impact | Mitigation |
+|------|:------:|------------|
+| Slow query | High | Add an index |
+
+## Open Questions
+- [x] settled
+- Who may export?
+`);
+  assert.deepEqual(notes, [
+    { kind: "decision", text: "CSV, not XLSX" }, { kind: "question", text: "Who may export?" },
+    { kind: "risk", text: "Slow query (High): Add an index" },
+  ]);
 });
 
 test("reads every checkout: this one first, the branch's task first", (t) => {

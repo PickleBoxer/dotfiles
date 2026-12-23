@@ -22,6 +22,9 @@ Notes for agents working in this folder. The source of truth is my dotfiles repo
   "What gets symlinked" table in the dotfiles README.
 - To change a shipped layout or mod, clone it under a new name first (see
   AGENTS.md), so Herdr updates don't overwrite the change.
+- Herdr doesn't reload a symlinked mod when a file in it changes. Recreate the
+  link to reload it: `ln -sfn ~/.dotfiles/config/herdr/mods/<name>
+  ~/.config/herdr-app/mods/<name>`.
 - Don't commit. I review and commit dotfiles changes myself.
 
 ## Look

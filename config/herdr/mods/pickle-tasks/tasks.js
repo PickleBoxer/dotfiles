@@ -34,9 +34,10 @@ function lines(text) {
 
 // Two formats: a top-level checkbox per task, or a "## Task 1: ..." block whose checkboxes are its criteria.
 export function parseTodo(text) {
-  const todo = { title: null, status: null, source: null, steps: [] };
+  const all = lines(text);
+  const todo = { title: null, status: null, source: null, steps: [], notes: parseNotes(all) };
   let block = null, notes = false;
-  for (const line of lines(text)) {
+  for (const line of all) {
     const heading = line.match(/^(#{1,6})\s+(?:\[([ xX])\]\s*)?(.+?)\s*$/);
     if (heading) {
       const [, marks, mark, name] = heading;
@@ -72,17 +73,55 @@ export function parseTodo(text) {
   return todo;
 }
 
-// The first paragraph under "## Overview".
-export function parsePlan(text) {
-  const all = lines(text), at = all.findIndex((l) => /^#{2,6}\s+Overview\s*$/i.test(l));
-  if (at < 0) return { overview: null };
-  const rest = all.slice(at + 1), from = rest.findIndex((l) => l.trim());
-  const para = [];
-  for (const line of from < 0 ? [] : rest.slice(from)) {
-    if (!line.trim() || line.startsWith("#")) break;
-    para.push(line.trim());
+// The lines under a heading, up to the next heading of its level or above.
+function section(all, name) {
+  const at = all.findIndex((l) => /^#{2,6}\s/.test(l) && name.test(l.replace(/^#+\s+/, "").trim()));
+  if (at < 0) return [];
+  const level = all[at].match(/^#+/)[0].length, rest = all.slice(at + 1);
+  const end = rest.findIndex((l) => (l.match(/^(#+)\s/)?.[1].length ?? 7) <= level);
+  return end < 0 ? rest : rest.slice(0, end);
+}
+
+// Top-level bullets, with wrapped lines joined and nested bullets left out. A ticked one is settled.
+function bullets(all) {
+  const items = [];
+  let open = false;
+  for (const line of all) {
+    const top = line.match(/^[-*]\s+(?:\[([ xX])\]\s+)?(.+)$/);
+    if (top) { items.push({ text: top[2], done: /x/i.test(top[1] ?? "") }); open = true; }
+    else if (open && /^\s+[^\s*-]/.test(line)) items.at(-1).text += ` ${line.trim()}`;
+    else open = false;
   }
-  return { overview: plain(para.join(" ")) || null };
+  return items.filter((x) => !x.done).map((x) => plain(x.text));
+}
+
+const KINDS = { decision: "decision", assumption: "assumption", "not done": "undone" };
+function parseNotes(all) {
+  return bullets(section(all, /^Notes$/i)).map((text) => {
+    const m = text.match(/^(Decision|Assumption|Not done):\s*(.+)$/i);
+    return m ? { kind: KINDS[m[1].toLowerCase()], text: m[2] } : { kind: "note", text };
+  });
+}
+
+// Rows of "| Risk | Impact | Mitigation |", without the header.
+function parseRisks(all) {
+  const rows = all.filter((l) => /^\s*\|/.test(l)), rule = rows.findIndex((l) => /^[\s|:-]+$/.test(l));
+  return rows.slice(rule + 1).map((l) => l.trim().replace(/^\||\|$/g, "").split("|").map(plain)).filter((c) => c[0])
+    .map(([risk, impact, fix]) => `${risk}${impact ? ` (${impact})` : ""}${fix ? `: ${fix}` : ""}`);
+}
+
+// The plan's goal (first paragraph of its overview), decisions, open questions and risks.
+export function parsePlan(text) {
+  const all = lines(text), overview = section(all, /^Overview$/i).join("\n").trim().split(/\n\s*\n|\n#/)[0];
+  const as = (kind) => (text) => ({ kind, text });
+  return {
+    overview: plain(overview.replace(/\s*\n\s*/g, " ")) || null,
+    notes: [
+      ...bullets(section(all, /^Architecture Decisions$/i)).map(as("decision")),
+      ...bullets(section(all, /^Open Questions$/i)).map(as("question")),
+      ...parseRisks(section(all, /^Risks\b/i)).map(as("risk")),
+    ],
+  };
 }
 
 // A tracker key in the branch (feat/eng-123-export) that the task's slug or source also has.
@@ -104,7 +143,11 @@ export function parseOutput(output) {
       const dir = value.replace(/\/+$/, ""), slug = dir.split("/").pop();
       task = { dir, slug, checkout, overview: null, ...parseTodo(body) };
       tasks.push(task);
-    } else if (kind === "P") Object.assign(task, parsePlan(body));
+    } else if (kind === "P") {
+      const plan = parsePlan(body);
+      task.overview = plan.overview;
+      task.notes = [...plan.notes, ...task.notes];
+    }
   }
   for (const t of tasks) {
     t.branch = t.checkout.branch;

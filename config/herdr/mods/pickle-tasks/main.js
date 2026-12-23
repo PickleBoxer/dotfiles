@@ -3,11 +3,15 @@
 
 import { View, div } from "gpui-kit";
 import { v_flex, h_flex } from "gpui-base";
-import { spaces, panes, focused, checking, exec, theme, window, layout } from "herdr";
+import { spaces, panes, agents, focused, checking, exec, run, theme, window, layout } from "herdr";
 import { SCRIPT, parseOutput } from "./tasks.js";
 
 const POLL = 5000;
 const STEP = { done: ["✓", "done"], now: ["◐", "working"], todo: ["○", "dim"] };
+const NOTE = {
+  decision: ["DECISION", "accent"], assumption: ["ASSUMPTION", "working"], note: ["NOTE", "muted"],
+  undone: ["NOT DONE", "working"], question: ["QUESTION", "blocked"], risk: ["RISK", "blocked"],
+};
 
 // The focused pane's folder and machine, as in the changes mod.
 function location() {
@@ -83,6 +87,21 @@ export default class Tasks extends View {
       .child(div().max_w(110).min_w(0).truncate().text_size(11).text_color(x.here ? t.accent : t.dim).child(where(x)))
       .child(div().flex_none().text_size(11).text_color(t.dim).child(count(x)));
 
+    const notes = (title, kinds) => {
+      const items = task.notes.filter((n) => kinds.includes(n.kind));
+      return items.length ? [v_flex().gap(5).child(label(title)).children(items.map((n, i) => h_flex().id(`${title}-${i}`).gap(8).items_start()
+        .child(div().flex_none().mt(1).px(5).py(1).rounded(4).bg(t.raised).text_size(9.5).font_semibold().text_color(t[NOTE[n.kind][1]]).child(NOTE[n.kind][0]))
+        .child(div().flex_1().min_w(0).child(n.text))))] : [];
+    };
+
+    // Agents in the shown tab that wait for an answer.
+    const tab = spaces().find((s) => s.active)?.tabs.find((x) => x.active)?.id;
+    const waiting = agents().filter((a) => a.tab === tab && a.status === "blocked");
+    const banner = (a) => h_flex().id(`waiting-${a.address}`).flex_none().mx(10).mb(8).px(10).py(7).gap(8).items_center().rounded(7).cursor_pointer()
+      .bg(t.raised).border_1().border_color(t.blocked).hover((s) => s.bg(t.hover)).on_click(() => run("agent.focus", { terminal: a.address }))
+      .child(div().flex_none().text_size(11).font_semibold().text_color(t.blocked).child("WAITING ON YOU"))
+      .child(div().flex_1().min_w(0).truncate().text_color(t.muted).child(a.pane_name ?? a.title));
+
     const detail = () => [
       v_flex().gap(3)
         .child(div().text_size(15).font_semibold().child(task.title))
@@ -94,6 +113,8 @@ export default class Tasks extends View {
           .child(div().w(14).flex_none().text_color(t[STEP[s.state][1]]).child(STEP[s.state][0]))
           .child(div().flex_1().min_w(0).text_color(s.state === "done" ? t.muted : t.foreground).child(s.text))))
         .when(!task.steps.length, (el) => el.child(div().text_color(t.dim).child("No steps in todo.md"))),
+      ...notes("DECISIONS AND ASSUMPTIONS", ["decision", "assumption", "note"]),
+      ...notes("NOT DONE OR OPEN", ["undone", "question", "risk"]),
     ];
 
     const empty = this.note ?? (rest ? "No task in progress" : "No pickle tasks in this repo");
@@ -104,6 +125,7 @@ export default class Tasks extends View {
         .when(rest > 0, (el) => el.child(div().id("toggle-all").px(6).py(2).rounded(5).cursor_pointer().text_size(11).text_color(t.muted)
           .hover((s) => s.bg(t.hover)).on_click((_e, cx) => { this.all = !this.all; cx.notify(); })
           .child(this.all ? "In progress only" : `${rest} open or done`))))
+      .children(waiting.map(banner))
       .when(list.length > 1, (el) => el.child(v_flex().id("task-list").flex_none().max_h(220).overflow_y_scroll().px(6).pb(6).gap(1)
         .border_b(1).border_color(t.border).children(list.map(row))))
       .child(v_flex().id("task-detail").flex_1().min_h(0).overflow_y_scroll().px(14).py(10).gap(14)
