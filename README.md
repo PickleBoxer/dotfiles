@@ -275,6 +275,8 @@ flowchart TD
 
 Inside Herdr, a `SessionStart` hook (`hooks/herdr-context.sh`) tells Claude its `hc` terminal address and which skill to load. Outside Herdr it prints nothing. `herdr-agents` covers `hc` (helper agents, slow jobs, remote machines) and `herdr-app` covers the window and Herdr's config. Both point to the manuals the binaries ship (`hc --skill`, `herdr-app --skill`), so the manuals stay current with Herdr updates. Claude may start helper agents on its own when work splits into parallel parts. Start them in folders Claude already trusts, or they stop at the trust dialog.
 
+The `pickle` layout is Herdr's `main` plus a Tasks panel (`pickle-tasks`): the pickle tasks (`.agents/tasks/`) in the shown repo, from all its worktrees. `pickle-tabs` is a clone of Herdr's `sheet-tabs` with the Tasks button, so Herdr updates don't reach it. Switch layouts with ⌘⇧L. Test the task parser with `node --test config/herdr/mods/pickle-tasks/tasks.test.mjs`.
+
 ### Code intelligence
 
 | Server                   | Files        | Gives                         | Install                                          |
@@ -377,6 +379,8 @@ vim ~/.dotfiles-custom/claude/skills/my-skill/SKILL.md
 | `.config/ghostty/{config,themes}`                       | `config/ghostty/`                       |
 | `.config/herdr-app/{settings,themes/dark-2026}.json`    | `config/herdr/`                         |
 | `.config/herdr-app/AGENTS.local.md`                     | `config/herdr/AGENTS.local.md`          |
+| `.config/herdr-app/layouts/pickle.json`                 | `config/herdr/layouts/pickle.json`      |
+| `.config/herdr-app/mods/{pickle-tasks,pickle-tabs}`     | `config/herdr/mods/`                    |
 | `.config/herdr-core/config.toml`                        | `config/herdr/core.toml`                |
 | `bin/php-format`                                        | `bin/php-format`                        |
 | `.ddev/homeadditions/{.gitconfig,.ssh/id_ed25519.pub}`  | `~/.gitconfig`, `~/.ssh/id_ed25519.pub` |

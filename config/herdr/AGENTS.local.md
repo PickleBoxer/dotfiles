@@ -8,14 +8,16 @@ Notes for agents working in this folder. The source of truth is my dotfiles repo
 | `settings.json`                        | `config/herdr/settings.json`           |
 | `themes/dark-2026.json`                | `config/herdr/themes/dark-2026.json`   |
 | `AGENTS.local.md` (this file)          | `config/herdr/AGENTS.local.md`         |
+| `layouts/pickle.json`                  | `config/herdr/layouts/pickle.json`     |
+| `mods/pickle-tasks`, `mods/pickle-tabs` | `config/herdr/mods/`                  |
 | `~/.config/herdr-core/config.toml`     | `config/herdr/core.toml`               |
 
 ## Rules
 
 - Edit the files above in place. They are symlinks, so the change lands in the
   dotfiles repo. Don't replace a symlink with a regular file.
-- `keys.json`, `layouts/` and `mods/` are still Herdr's shipped defaults and are
-  not in the dotfiles. When you change one of them, copy it to `config/herdr/`,
+- `keys.json` and the other `layouts/` and `mods/` are Herdr's shipped defaults
+  and are not in the dotfiles. When you change one of them, copy it to `config/herdr/`,
   symlink it back, add the `ln -sf` line to `bin/install` and the row to the
   "What gets symlinked" table in the dotfiles README.
 - To change a shipped layout or mod, clone it under a new name first (see

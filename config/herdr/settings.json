@@ -2,6 +2,9 @@
   "layouts": {
     "main": {
       "pane_gaps": "4"
+    },
+    "pickle": {
+      "pane_gaps": "4"
     }
   },
   "zoom": 0.8999999761581421,
