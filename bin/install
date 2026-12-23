@@ -80,11 +80,23 @@ mkdir -p ~/.config/herdr-app/{themes,layouts,mods} ~/.config/herdr-core
 ln -sf ~/.dotfiles/config/herdr/settings.json ~/.config/herdr-app/settings.json
 ln -sf ~/.dotfiles/config/herdr/themes/dark-2026.json ~/.config/herdr-app/themes/dark-2026.json
 ln -sf ~/.dotfiles/config/herdr/AGENTS.local.md ~/.config/herdr-app/AGENTS.local.md
-ln -sf ~/.dotfiles/config/herdr/layouts/tasks.json ~/.config/herdr-app/layouts/tasks.json
-ln -sfn ~/.dotfiles/config/herdr/mods/agent-tasks ~/.config/herdr-app/mods/agent-tasks
-ln -sfn ~/.dotfiles/config/herdr/mods/agent-tabs ~/.config/herdr-app/mods/agent-tabs
 ln -sf ~/.dotfiles/config/herdr/core.toml ~/.config/herdr-core/config.toml
 success "Symlinks created"
+
+# Herdr mods: linked from their own repo, cloned over HTTPS because a new Mac has no SSH key yet
+step "Linking Herdr mods"
+herdr_mods=~/dev/code/personal/herdr-mods
+if [ ! -d "$herdr_mods" ] && git clone -q https://github.com/PickleBoxer/herdr-mods.git "$herdr_mods"; then
+    git -C "$herdr_mods" remote set-url --push origin git@github.com:PickleBoxer/herdr-mods.git
+fi
+if [ -d "$herdr_mods/agent-tasks" ]; then
+    ln -sfn "$herdr_mods/agent-tasks/mods/agent-tasks" ~/.config/herdr-app/mods/agent-tasks
+    ln -sfn "$herdr_mods/agent-tasks/mods/agent-tabs" ~/.config/herdr-app/mods/agent-tabs
+    ln -sf "$herdr_mods/agent-tasks/layouts/tasks.json" ~/.config/herdr-app/layouts/tasks.json
+    success "Herdr mods linked"
+else
+    warn "Herdr mods not found in $herdr_mods"
+fi
 
 # NPM setup
 step "Configuring npm"
