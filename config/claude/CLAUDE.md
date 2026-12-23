@@ -26,7 +26,7 @@ Work in vertical slices: each slice delivers one small behavior end to end with 
 
 Keep work that changes code in several steps in `.agents/tasks/<slug>/` at the root of the checkout you work in. Skip it for quick fixes, questions and research. If pickle's skills are loaded, follow their task-folder reference instead: same place, same format.
 
-- Before starting, list `.agents/tasks/` (search tools skip it) and continue the folder for this work if there is one. Never overwrite another folder. In a linked worktree without one, look in the main checkout (the first path in `git worktree list`) and move this work's folder here if it is `open`; ask first if it is `in-progress`. An older plan folder elsewhere stays in use until its work is done.
+- Before starting, list `.agents/tasks/` (search tools skip it) and continue the folder for this work if there is one. Never overwrite another folder. In a linked worktree without one, move it over from the main checkout (first path in `git worktree list`); if it is `in-progress`, ask first. An older plan folder elsewhere stays in use until its work is done.
 - Slug: the issue key plus a short title (`eng-123-order-export`), or only the title.
 - My global gitignore keeps it out of git. Never commit it.
 - Write `todo.md` before the first edit, and tick each step as soon as it is done and tested. Set `Status:` to `open`, `in-progress` or `done`, and leave out `Source:` without an issue:
