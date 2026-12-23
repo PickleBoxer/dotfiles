@@ -39,7 +39,7 @@ DOTFILES_DIR="$HOME/.dotfiles"
 if [ ! -d "$DOTFILES_DIR" ]; then
     # Try to detect if script is in a dotfiles directory
     SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-    if [ -f "$SCRIPT_DIR/../config/claude/AGENTS.md" ]; then
+    if [ -f "$SCRIPT_DIR/../config/claude/CLAUDE.md" ]; then
         DOTFILES_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
     fi
 fi
@@ -50,10 +50,9 @@ if [ -d "$DOTFILES_DIR/config/claude" ]; then
     mkdir -p ~/.claude
 
     # Symlink configuration files
-    # One file, both harnesses. Claude Code skips ~/.claude/AGENTS.md in projects that have
-    # a CLAUDE.md, but always loads ~/.claude/CLAUDE.md, so link it under that name.
+    # Claude Code reads this as ~/.claude/CLAUDE.md, Codex as ~/.codex/AGENTS.md.
     rm -f ~/.claude/AGENTS.md
-    ln -sf "$DOTFILES_DIR/config/claude/AGENTS.md" ~/.claude/CLAUDE.md
+    ln -sf "$DOTFILES_DIR/config/claude/CLAUDE.md" ~/.claude/CLAUDE.md
     ln -sf "$DOTFILES_DIR/config/claude/settings.json" ~/.claude/settings.json
 
     # Symlink entire skills directory

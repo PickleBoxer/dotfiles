@@ -199,7 +199,7 @@ One source in `config/claude/`, read by both Claude Code and Codex. Nothing is d
 
 ```
 config/claude/
-├── AGENTS.md       instructions, read natively by both harnesses
+├── CLAUDE.md       instructions, linked into both harnesses
 ├── settings.json   Claude Code settings, permissions, hooks
 ├── rules/          always-loaded rules (working style, commit conventions)
 ├── review.md       rules while review is on (default)
@@ -373,7 +373,7 @@ vim ~/.dotfiles-custom/claude/skills/my-skill/SKILL.md
 | `.zshrc` · `.gitconfig` · `.global-gitignore`           | `home/`                                 |
 | `.mackup.cfg`                                           | `macos/`                                |
 | `.claude/{skills,agents,rules,settings.json}`           | `config/claude/`                        |
-| `.claude/CLAUDE.md` · `.codex/AGENTS.md`                | `config/claude/AGENTS.md`               |
+| `.claude/CLAUDE.md` · `.codex/AGENTS.md`                | `config/claude/CLAUDE.md`               |
 | `.agents/skills/*`                                      | `config/claude/skills/*`                |
 | `.config/ghostty/{config,themes}`                       | `config/ghostty/`                       |
 | `.config/herdr-app/{settings,themes/dark-2026}.json`    | `config/herdr/`                         |
@@ -396,7 +396,7 @@ Sourced by `.zshrc`, not linked: `home/.aliases`, `home/.functions`, `home/.expo
 | `update`                   | Update dotfiles, Homebrew, npm, Composer                                                                         |
 | `update-reminder`          | Notification with the number of outdated packages. `--install` schedules it for the 1st of every month           |
 | `doctor`                   | Health check                                                                                                     |
-| `link-agent-skills`        | Link skills and `AGENTS.md` into Codex                                                                           |
+| `link-agent-skills`        | Link skills and the shared instructions into Codex                                                               |
 | `link-private-skills`      | Link private skills, excluded from git                                                                           |
 | `install-agent-skill-sync` | Background job keeping skill links current                                                                       |
 | `conductor-merge`          | Fast-forward the Conductor workspace branch into `main`. `--push` also pushes, clearing Conductor's Changes view |

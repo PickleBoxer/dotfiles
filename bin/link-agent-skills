@@ -70,9 +70,9 @@ done
 
 echo "Linked $linked shared skills into $SHARED_SKILLS"
 
-if [ -f "$DOTFILES_DIR/config/claude/AGENTS.md" ]; then
-    link_shared "$DOTFILES_DIR/config/claude/AGENTS.md" "$CODEX_DIR/AGENTS.md"
-    echo "Linked shared AGENTS.md into $CODEX_DIR"
+if [ -f "$DOTFILES_DIR/config/claude/CLAUDE.md" ]; then
+    link_shared "$DOTFILES_DIR/config/claude/CLAUDE.md" "$CODEX_DIR/AGENTS.md"
+    echo "Linked shared instructions into $CODEX_DIR/AGENTS.md"
 fi
 
 # Use an existing agent-browser installation, or link the newest Claude plugin.
