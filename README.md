@@ -326,7 +326,7 @@ The Swift plugins (`swift-architecture-skill`, `swift-concurrency-agent-skill`, 
 
 |              | Claude Code                    | Codex                                     |
 | ------------ | ------------------------------ | ----------------------------------------- |
-| Instructions | `~/.claude/AGENTS.md`          | `~/.codex/AGENTS.md`                      |
+| Instructions | `~/.claude/CLAUDE.md`          | `~/.codex/AGENTS.md`                      |
 | Skills       | `~/.claude/skills` (whole dir) | `~/.agents/skills/*` (one link per skill) |
 | Invoke       | `/spatie-guidelines`           | `$spatie-guidelines`                      |
 
@@ -372,8 +372,8 @@ vim ~/.dotfiles-custom/claude/skills/my-skill/SKILL.md
 | ------------------------------------------------------- | --------------------------------------- |
 | `.zshrc` · `.gitconfig` · `.global-gitignore`           | `home/`                                 |
 | `.mackup.cfg`                                           | `macos/`                                |
-| `.claude/{skills,agents,rules,settings.json,AGENTS.md}` | `config/claude/`                        |
-| `.codex/AGENTS.md`                                      | `config/claude/AGENTS.md`               |
+| `.claude/{skills,agents,rules,settings.json}`           | `config/claude/`                        |
+| `.claude/CLAUDE.md` · `.codex/AGENTS.md`                | `config/claude/AGENTS.md`               |
 | `.agents/skills/*`                                      | `config/claude/skills/*`                |
 | `.config/ghostty/{config,themes}`                       | `config/ghostty/`                       |
 | `.config/herdr-app/{settings,themes/dark-2026}.json`    | `config/herdr/`                         |

@@ -50,8 +50,10 @@ if [ -d "$DOTFILES_DIR/config/claude" ]; then
     mkdir -p ~/.claude
 
     # Symlink configuration files
-    # Claude Code and Codex both read AGENTS.md natively. One file, both harnesses.
-    ln -sf "$DOTFILES_DIR/config/claude/AGENTS.md" ~/.claude/AGENTS.md
+    # One file, both harnesses. Claude Code skips ~/.claude/AGENTS.md in projects that have
+    # a CLAUDE.md, but always loads ~/.claude/CLAUDE.md, so link it under that name.
+    rm -f ~/.claude/AGENTS.md
+    ln -sf "$DOTFILES_DIR/config/claude/AGENTS.md" ~/.claude/CLAUDE.md
     ln -sf "$DOTFILES_DIR/config/claude/settings.json" ~/.claude/settings.json
 
     # Symlink entire skills directory
