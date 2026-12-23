@@ -206,20 +206,19 @@ config/claude/
 ├── full-auto.md    rules while review is off
 ├── agents/         custom subagents
 ├── hooks/          hook scripts, called by path from settings.json
-└── skills/         6 skills
+└── skills/         5 skills
 ```
 
 ### Skills
 
 | Area             | Skills                                                                                |
 | ---------------- | ------------------------------------------------------------------------------------- |
-| Laravel / PHP    | `spatie-guidelines` · `laravel-inertia-react-structure` · `speeding-up-laravel-tests` |
+| Laravel / PHP    | `laravel-inertia-react-structure` · `speeding-up-laravel-tests`                       |
 | Tools            | `code-snippet-images` · `herdr-agents` · `herdr-app`                                  |
 
 <details>
 <summary><b>What each skill does</b></summary>
 
-- `spatie-guidelines`: Spatie's PHP, Laravel, JS, and Vue conventions
 - `laravel-inertia-react-structure`: frontend structure for Inertia + React
 - `speeding-up-laravel-tests`: diagnose slow Pest suites
 - `code-snippet-images`: code screenshots for social and docs
@@ -328,7 +327,7 @@ The Swift plugins (`swift-architecture-skill`, `swift-concurrency-agent-skill`, 
 | ------------ | ------------------------------ | ----------------------------------------- |
 | Instructions | `~/.claude/CLAUDE.md`          | `~/.codex/AGENTS.md`                      |
 | Skills       | `~/.claude/skills` (whole dir) | `~/.agents/skills/*` (one link per skill) |
-| Invoke       | `/spatie-guidelines`           | `$spatie-guidelines`                      |
+| Invoke       | `/code-snippet-images`         | `$code-snippet-images`                    |
 
 `bin/install-agent-skill-sync` installs a LaunchAgent (`dev.maticvertacnik.agent-skill-sync`) that runs at login, watches the skills dir, and rechecks every 60s. It links every dir with a top-level `SKILL.md`, cleans up removed ones, backs up conflicting installs to `~/.agents/backups/link-agent-skills.*`, and leaves unrelated skills alone. `bin/install-claude-code` sets it up on new machines.
 

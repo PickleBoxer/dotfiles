@@ -22,8 +22,6 @@ Don't overuse emoji.
 
 Work in vertical slices: each slice delivers one small behavior end to end with its test, not one layer at a time. One slice is one coherent commit that I can review in one sitting.
 
-For Laravel and PHP work, always use the spatie-guidelines skill.
-
 ## GitHub
 
 Use the gh CLI for GitHub questions and operations.
