@@ -37,6 +37,7 @@ Keep work that changes code in several steps in `.agents/tasks/<slug>/` at the r
 
 Status: in-progress
 Source: ENG-123 (https://linear.app/acme/issue/ENG-123)
+Branch: ana/eng-123-order-export
 
 - [x] Add the export endpoint
 - [ ] Add the download button
@@ -48,6 +49,7 @@ Source: ENG-123 (https://linear.app/acme/issue/ENG-123)
 - Not done: XLSX
 ```
 
+- `Branch:` is the branch this work goes on, also before it exists: Linear's branch name for an issue, else a short one from the title. It links the task to its pull request. Writing it down doesn't allow you to create it.
 - `## Notes` holds what I need to know when I review: decisions, assumptions nobody confirmed, agreed changes to the spec with date and reason, and skipped work. One line each, as they come up.
 - Add `plan.md` only for a design worth recording: `## Overview`, `## Architecture Decisions`, `## Open Questions`, `## Risks`.
 
