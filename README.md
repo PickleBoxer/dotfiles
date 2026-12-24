@@ -209,7 +209,7 @@ config/claude/
 └── skills/         5 skills
 ```
 
-`CLAUDE.md` imports the format of the task folders (`.agents/tasks/`) from [pickle](https://github.com/PickleBoxer/pickle): `references/task-files.md`. `bin/install` clones it to `~/dev/code/personal/pickle` when it is missing. The import reads the clone, so pull it to update. Codex doesn't expand the import and is told to read the file.
+`CLAUDE.md` imports the format of the task folders (`.agents/tasks/`) from [pickle](https://github.com/PickleBoxer/pickle): `skills/planning-and-task-breakdown/references/task-files.md`. `bin/install` clones it to `~/dev/code/personal/pickle` when it is missing. The import reads the clone, so pull it to update. Codex doesn't expand the import and is told to read the file.
 
 ### Skills
 

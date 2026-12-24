@@ -6,7 +6,7 @@ In replies to me, lead with the answer. Skip preamble and recaps, and expand onl
 
 Don't overuse emoji.
 
-1. Never make silent assumptions about intent, architecture, or requirements. Ask first when the answer would change the design, the scope or shared code. Otherwise pick the conventional option and say which. When running unattended, pick the most reasonable interpretation, proceed, and record the assumption rather than blocking.
+1. Never make silent assumptions about intent, architecture, or requirements. Ask first, with a recommendation, when the answer would change the design, the scope, the plan, shared code or infra. Otherwise pick the conventional option and say which. When running unattended, pick the most reasonable interpretation, proceed, and record the assumption rather than blocking.
 
 2. Implement the simplest solution for simple problems, better solutions for harder problems. Do not over-engineer or add flexibility that isn't needed yet.
 
@@ -24,9 +24,9 @@ Work in vertical slices: each slice delivers one small behavior end to end with 
 
 ## Task files
 
-Keep work that changes code in several steps in a task folder, and write its `todo.md` before the first edit. Skip it for quick fixes, questions and research. The imported file has the folder rules and the templates. It is newer than the copies in pickle's skills, so it wins when they differ. If its text isn't loaded here, read the file before you start such work:
+If the text of this file isn't loaded here, read it before work that changes code in several steps:
 
-@~/dev/code/personal/pickle/references/task-files.md
+@~/dev/code/personal/pickle/skills/planning-and-task-breakdown/references/task-files.md
 
 ## GitHub
 
