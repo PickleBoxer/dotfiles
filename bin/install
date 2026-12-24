@@ -99,6 +99,18 @@ else
     warn "Herdr mods not found in $herdr_mods"
 fi
 
+# pickle: CLAUDE.md imports its references/task-files.md
+step "Cloning pickle"
+pickle=~/dev/code/personal/pickle
+if [ ! -d "$pickle" ] && git clone -q https://github.com/PickleBoxer/pickle.git "$pickle"; then
+    git -C "$pickle" remote set-url --push origin git@github.com:PickleBoxer/pickle.git
+fi
+if [ -f "$pickle/references/task-files.md" ]; then
+    success "pickle found"
+else
+    warn "references/task-files.md not found in $pickle"
+fi
+
 # NPM setup
 step "Configuring npm"
 mkdir -p ~/.npm-packages

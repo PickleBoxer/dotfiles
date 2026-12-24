@@ -38,5 +38,5 @@ yarn-error.log
 
 **/.claude/settings.local.json
 
-# Agent task folders (config/claude/CLAUDE.md, Task folders)
+# Agent task folders (config/claude/CLAUDE.md, Task files)
 /.agents/tasks/

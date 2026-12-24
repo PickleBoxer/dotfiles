@@ -22,36 +22,11 @@ Don't overuse emoji.
 
 Work in vertical slices: each slice delivers one small behavior end to end with its test, not one layer at a time. One slice is one coherent commit that I can review in one sitting.
 
-## Task folders
+## Task files
 
-Keep work that changes code in several steps in `.agents/tasks/<slug>/` at the root of the checkout you work in. Skip it for quick fixes, questions and research. If pickle's skills are loaded, follow their task-folder reference instead: same place, same format.
+Keep work that changes code in several steps in a task folder, and write its `todo.md` before the first edit. Skip it for quick fixes, questions and research. The imported file has the folder rules and the templates. It is newer than the copies in pickle's skills, so it wins when they differ. If its text isn't loaded here, read the file before you start such work:
 
-- **Before you end a turn that changed code, update `todo.md`:** tick finished steps, add new decisions and assumptions under `## Notes`, and set `Status:`.
-- Before starting, list `.agents/tasks/` (search tools skip it) and continue the folder for this work if there is one. Never overwrite another folder. In a linked worktree without one, move it over from the main checkout (first path in `git worktree list`); if it is `in-progress`, ask first. An older plan folder elsewhere stays in use until its work is done.
-- Slug: the issue key plus a short title (`eng-123-order-export`), or only the title.
-- My global gitignore keeps it out of git. Never commit it.
-- Write `todo.md` before the first edit, and tick each step as soon as it is done and tested. Set `Status:` to `open`, `in-progress` or `done`, and leave out `Source:` without an issue:
-
-```markdown
-# Export orders as CSV
-
-Status: in-progress
-Source: ENG-123 (https://linear.app/acme/issue/ENG-123)
-Branch: ana/eng-123-order-export
-
-- [x] Add the export endpoint
-- [ ] Add the download button
-
-## Notes
-
-- Decision: stream the file, because large exports ran out of memory
-- Assumption: admins only
-- Not done: XLSX
-```
-
-- `Branch:` is the branch this work goes on, also before it exists: Linear's branch name for an issue, else a short one from the title. It links the task to its pull request. Writing it down doesn't allow you to create it.
-- `## Notes` holds what I need to know when I review: decisions, assumptions nobody confirmed, agreed changes to the spec with date and reason, and skipped work. One line each, as they come up.
-- Add `plan.md` only for a design worth recording: `## Overview`, `## Architecture Decisions`, `## Open Questions`, `## Risks`.
+@~/dev/code/personal/pickle/references/task-files.md
 
 ## GitHub
 
