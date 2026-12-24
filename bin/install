@@ -90,8 +90,9 @@ if [ ! -d "$herdr_mods" ] && git clone -q https://github.com/PickleBoxer/herdr-m
     git -C "$herdr_mods" remote set-url --push origin git@github.com:PickleBoxer/herdr-mods.git
 fi
 if [ -d "$herdr_mods/agent-tasks" ]; then
-    ln -sfn "$herdr_mods/agent-tasks/mods/agent-tasks" ~/.config/herdr-app/mods/agent-tasks
-    ln -sfn "$herdr_mods/agent-tasks/mods/agent-tabs" ~/.config/herdr-app/mods/agent-tabs
+    for mod in "$herdr_mods"/agent-tasks/mods/*; do
+        ln -sfn "$mod" ~/.config/herdr-app/mods/"$(basename "$mod")"
+    done
     ln -sf "$herdr_mods/agent-tasks/layouts/tasks.json" ~/.config/herdr-app/layouts/tasks.json
     success "Herdr mods linked"
 else

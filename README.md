@@ -383,7 +383,7 @@ vim ~/.dotfiles-custom/claude/skills/my-skill/SKILL.md
 | `bin/php-format`                                        | `bin/php-format`                        |
 | `.ddev/homeadditions/{.gitconfig,.ssh/id_ed25519.pub}`  | `~/.gitconfig`, `~/.ssh/id_ed25519.pub` |
 
-Linked from `~/dev/code/personal/herdr-mods` instead: `.config/herdr-app/mods/{agent-tasks,agent-tabs}` and `.config/herdr-app/layouts/tasks.json`.
+Linked from `~/dev/code/personal/herdr-mods` instead: `.config/herdr-app/mods/{agent-tasks,agent-tabs,linear,pulls,status}` and `.config/herdr-app/layouts/tasks.json`.
 
 Sourced by `.zshrc`, not linked: `home/.aliases`, `home/.functions`, `home/.exports`.
 

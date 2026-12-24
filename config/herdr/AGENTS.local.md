@@ -10,7 +10,7 @@ Notes for agents working in this folder. The source of truth is my dotfiles repo
 | `AGENTS.local.md` (this file)          | `config/herdr/AGENTS.local.md`         |
 | `~/.config/herdr-core/config.toml`     | `config/herdr/core.toml`               |
 
-`layouts/tasks.json`, `mods/agent-tasks` and `mods/agent-tabs` are symlinks into
+`layouts/tasks.json` and `mods/{agent-tasks,agent-tabs,linear,pulls,status}` are symlinks into
 their own public repo, `~/dev/code/personal/herdr-mods` (PickleBoxer/herdr-mods).
 
 ## Rules
