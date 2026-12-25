@@ -46,6 +46,10 @@ defaults write NSGlobalDomain NSTableViewDefaultSizeMode -int 2
 # Increase window resize speed for Cocoa applications
 defaults write NSGlobalDomain NSWindowResizeTime -float 0.001
 
+# Reduce transparency (macOS only allows this if the terminal has Full Disk Access)
+defaults write com.apple.universalaccess reduceTransparency -bool true 2>/dev/null ||
+    warn "Turn on Reduce transparency in System Settings > Accessibility > Display"
+
 # Expand save panel by default
 defaults write NSGlobalDomain NSNavPanelExpandedStateForSaveMode -bool true
 defaults write NSGlobalDomain NSNavPanelExpandedStateForSaveMode2 -bool true
@@ -94,6 +98,17 @@ sudo pmset -a hibernatemode 0
 sudo pmset -a sms 0
 
 success "SSD settings configured"
+
+###############################################################################
+# Power                                                                       #
+###############################################################################
+
+step "Configuring power settings"
+
+# Turn off Low Power Mode on the charger, it limits CPU speed
+sudo pmset -c powermode 0
+
+success "Power settings configured"
 
 ###############################################################################
 # Keyboard and input                                                          #
