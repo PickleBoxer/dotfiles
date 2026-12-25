@@ -86,20 +86,6 @@ defaults write NSGlobalDomain NSAutomaticDashSubstitutionEnabled -bool false
 success "General settings configured"
 
 ###############################################################################
-# SSD-specific tweaks                                                         #
-###############################################################################
-
-step "Configuring SSD optimizations"
-
-# Disable hibernation (speeds up entering sleep mode)
-sudo pmset -a hibernatemode 0
-
-# Disable the sudden motion sensor as it's not useful for SSDs
-sudo pmset -a sms 0
-
-success "SSD settings configured"
-
-###############################################################################
 # Power                                                                       #
 ###############################################################################
 
@@ -107,6 +93,9 @@ step "Configuring power settings"
 
 # Turn off Low Power Mode on the charger, it limits CPU speed
 sudo pmset -c powermode 0
+
+# Save memory to disk during sleep, so a dead battery doesn't lose open work
+sudo pmset -a hibernatemode 3
 
 success "Power settings configured"
 
@@ -339,4 +328,5 @@ echo ""
 success "macOS defaults configured!"
 echo ""
 warn "Some changes require a logout/restart to take effect."
+warn "Turn on Memory Saver in Chrome: chrome://settings/performance"
 echo ""
