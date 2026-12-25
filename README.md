@@ -47,8 +47,9 @@ Not in dotfiles, so do these by hand:
 6. **Claude Code.** Run `claude` and log in. Plugins from `settings.json` download in the background; then check the Errors tab in `/plugin` and install any that are missing with `claude plugin install <name>@<marketplace>`.
 7. **Claude Code per project.** Copy the gitignored `.claude/settings.local.json` files you still want. Add project MCP servers again with `claude mcp add`; `claude mcp list` in the project on the old Mac shows them. Don't copy `~/.claude.json`: it also holds machine state.
 8. **Check.** In a personal repo, `git config user.email` shows the personal email and `gh api user -q .login` shows `PickleBoxer`. Elsewhere you get the work ones.
-9. Optional: `mackup restore` for app settings (TablePlus, Stats). `bin/update` backs them up to iCloud; the list is in `macos/.mackup.cfg`.
-10. Optional: copy `~/.claude/projects` to keep old Claude Code chats.
+9. **Xcode.** `mas install 497799835` (sign in to the App Store first), then `sudo xcode-select -s /Applications/Xcode.app` and `sudo xcodebuild -license accept`. Needed by `xcode-build-server`.
+10. Optional: `mackup restore` for app settings (TablePlus, Stats). `bin/update` backs them up to iCloud; the list is in `macos/.mackup.cfg`.
+11. Optional: copy `~/.claude/projects` to keep old Claude Code chats.
 
 ## Git accounts
 
@@ -181,7 +182,7 @@ echo 'brew "tree"' >> ~/.dotfiles/config/Brewfile && brew bundle --file=~/.dotfi
 | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Core                         | node, bun, git, gh, pkgconf, 1password-cli, git-secret, imagemagick, ghostscript, yarn, mackup, mole, subversion, mkcert, cloudflared, ngrok           |
 | Local dev                    | ddev, phpmon, php, php@8.5, php@8.4, composer, libmemcached                                                                                            |
-| Apps                         | ghostty, herdr-app, google-chrome, slack, tableplus, visual-studio-code, docker-desktop, postman, imageoptim, stats, xcode-build-server                |
+| Apps                         | ghostty, herdr-app, claude, google-chrome, slack, tableplus, visual-studio-code, docker-desktop, postman, imageoptim, stats, xcode-build-server                |
 | Modern CLI                   | starship, zoxide, bat, eza, ripgrep, fd, git-delta, fnm, fzf, direnv, jq, mas, tree, uv, coreutils, grep, gnu-sed, bash                                |
 | Zsh                          | zsh-autosuggestions, zsh-syntax-highlighting                                                                                                           |
 | Fonts                        | font-jetbrains-mono(-nerd-font), font-open-sans, font-roboto, font-bitter, font-lato                                                                   |

@@ -28,6 +28,7 @@ cask "stats"
 brew "oven-sh/bun/bun"
 
 # Apps
+cask "claude"
 cask "google-chrome"
 cask "slack"
 cask "tableplus"

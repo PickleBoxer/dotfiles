@@ -171,6 +171,16 @@ npm install -g intelephense || warn "intelephense already installed or failed"
 npm install -g typescript-language-server typescript || warn "typescript-language-server already installed or failed"
 success "npm packages processed"
 
+# Sentry CLI. .zshrc already has ~/.local/bin in PATH, and skills live in the dotfiles
+step "Installing Sentry CLI"
+if command -v sentry &>/dev/null || [ -x ~/.local/bin/sentry ]; then
+    success "Sentry CLI already installed"
+elif curl -fsSL https://cli.sentry.dev/install | SENTRY_INSTALL_DIR="$HOME/.local/bin" bash -s -- --no-modify-path --no-completions --no-agent-skills; then
+    success "Sentry CLI installed"
+else
+    warn "Sentry CLI installation failed"
+fi
+
 # PHP development extras (extensions + global Composer packages)
 echo ""
 read -p "Install PHP extensions and global Composer packages? (y/n) " -n 1 -r
