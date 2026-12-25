@@ -277,7 +277,7 @@ flowchart TD
 
 Inside Herdr, a `SessionStart` hook (`hooks/herdr-context.sh`) tells Claude its `hc` terminal address and which skill to load. Outside Herdr it prints nothing. A `PostToolUse` hook (`agent-tasks/hooks/herdr-task.sh` in the herdr-mods clone) labels the terminal with the task whose `todo.md` was just changed, so the Tasks panel shows the agent on the right task. `herdr-agents` covers `hc` (helper agents, slow jobs, remote machines) and `herdr-app` covers the window and Herdr's config. Both point to the manuals the binaries ship (`hc --skill`, `herdr-app --skill`), so the manuals stay current with Herdr updates. Claude may start helper agents on its own when work splits into parallel parts. Start them in folders Claude already trusts, or they stop at the trust dialog.
 
-The `tasks` layout is Herdr's `main` plus a Tasks panel (`agent-tasks`): the agents' tasks (`.agents/tasks/`) in the shown repo, from all its worktrees. `agent-tabs` is a clone of Herdr's `sheet-tabs` with the Tasks button, so Herdr updates don't reach it. Switch layouts with ⌘⇧L. All three live in [herdr-mods](https://github.com/PickleBoxer/herdr-mods): `bin/install` clones it to `~/dev/code/personal/herdr-mods` when it is missing and links them from there.
+The `tasks` layout is Herdr's `main` plus the Tasks, Linear and PRs panels, all in the mod `agent-tasks`. The Tasks panel shows the agents' tasks (`.agents/tasks/`) in the shown repo, from all its worktrees. `agent-tabs` is a clone of Herdr's `sheet-tabs` with the Tasks, Linear and PRs buttons and a settings gear, so Herdr updates don't reach it. Switch layouts with ⌘⇧L. All three live in [herdr-mods](https://github.com/PickleBoxer/herdr-mods): `bin/install` clones it to `~/dev/code/personal/herdr-mods` when it is missing and links them from there.
 
 ### Code intelligence
 
@@ -385,7 +385,7 @@ vim ~/.dotfiles-custom/claude/skills/my-skill/SKILL.md
 | `bin/php-format`                                        | `bin/php-format`                        |
 | `.ddev/homeadditions/{.gitconfig,.ssh/id_ed25519.pub}`  | `~/.gitconfig`, `~/.ssh/id_ed25519.pub` |
 
-Linked from `~/dev/code/personal/herdr-mods` instead: `.config/herdr-app/mods/{agent-tasks,agent-tabs,linear,pulls,status}` and `.config/herdr-app/layouts/tasks.json`.
+Linked from `~/dev/code/personal/herdr-mods` instead: `.config/herdr-app/mods/{agent-tasks,agent-tabs}` and `.config/herdr-app/layouts/tasks.json`.
 
 Sourced by `.zshrc`, not linked: `home/.aliases`, `home/.functions`, `home/.exports`.
 
