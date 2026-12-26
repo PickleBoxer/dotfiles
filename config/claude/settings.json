@@ -150,6 +150,14 @@
             "command": "$HOME/.dotfiles/config/claude/hooks/work-mode.sh"
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/dev/code/personal/herdr-mods/agent-tasks/hooks/herdr-task.sh"
+          }
+        ]
       }
     ],
     "SessionStart": [
